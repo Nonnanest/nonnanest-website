@@ -248,6 +248,46 @@ button.gallery-thumb { font: inherit; position: relative; }
 /* Shopify Buy Button container */
 .shopify-buy-container { margin-bottom: 16px; }
 
+/* ===== Newborn Bundle option =====
+   Hidden until launch (NN_BUNDLE.live). Preview with /shop/?nnbundle=preview */
+.buy-options { display: grid; gap: 10px; margin: 0 0 20px; border: 0; padding: 0; min-width: 0; }
+.buy-options[hidden], .bundle-panel[hidden] { display: none; }
+/* The Buy Button SDK styles its frames display:block, which beats [hidden]. */
+.shopify-buy-container > [hidden] { display: none !important; }
+.buy-options legend { font-size: 13px; font-weight: 500; color: var(--earth); margin-bottom: 8px; padding: 0; }
+.buy-option { display: flex; gap: 14px; align-items: flex-start; padding: 14px 16px; border: 1.5px solid var(--linen); border-radius: 14px; background: #FFFFFF; cursor: pointer; transition: border-color 0.2s, background 0.2s; }
+.buy-option:hover { border-color: var(--soft-sage); }
+.buy-option:has(input:checked) { border-color: var(--deep-teal); background: var(--teal-mist); }
+.buy-option input { accent-color: var(--deep-teal); width: 18px; height: 18px; margin: 2px 0 0; flex: none; }
+.buy-option-body { flex: 1; min-width: 0; }
+.buy-option-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.buy-option-name { font-size: 15px; font-weight: 500; color: var(--charcoal); }
+.buy-option-tag { display: inline-block; margin-left: 6px; padding: 2px 8px; border-radius: 999px; background: var(--pale-aqua); color: var(--deep-teal); font-size: 11px; font-weight: 600; letter-spacing: 0.4px; text-transform: uppercase; vertical-align: 2px; }
+.buy-option-price { font-family: 'Fraunces', serif; font-size: 20px; color: var(--charcoal); white-space: nowrap; }
+.buy-option-was { font-size: 15px; color: var(--bark); margin-right: 2px; }
+.product-price .was { font-family: 'Fraunces', serif; font-size: 22px; color: var(--bark); }
+.buy-option-desc { display: block; margin-top: 2px; font-size: 13px; line-height: 1.5; color: var(--earth); }
+.bundle-panel { display: grid; grid-template-columns: 96px 1fr; gap: 14px; align-items: center; margin: 0 0 20px; padding: 14px; background: var(--cream); border: 1px solid var(--linen); border-radius: 14px; }
+.bundle-panel img { width: 96px; height: 96px; object-fit: cover; border-radius: 10px; }
+.bundle-panel ul { list-style: none; margin: 0; padding: 0; font-size: 13px; line-height: 1.5; color: var(--charcoal); }
+.bundle-panel li + li { margin-top: 6px; }
+.bundle-panel li strong { font-weight: 500; }
+.bundle-panel .bundle-ship { margin: 8px 0 0; font-size: 12px; color: var(--bark); }
+.bundle-together { grid-column: 1 / -1; padding-top: 14px; border-top: 1px solid var(--linen); }
+.bundle-together h3 { margin: 0 0 6px; font-family: 'Fraunces', serif; font-size: 18px; font-weight: 400; color: var(--charcoal); }
+.bundle-together p { margin: 0 0 10px; font-size: 13px; line-height: 1.55; color: var(--earth); }
+.bundle-together blockquote { margin: 0 0 10px; padding: 10px 14px; background: #FFFFFF; border-left: 3px solid var(--soft-sage); border-radius: 0 10px 10px 0; }
+.bundle-together blockquote p { margin: 0 0 4px; font-style: italic; color: var(--charcoal); }
+.bundle-together cite { font-size: 12px; font-style: normal; color: var(--bark); }
+.bundle-together cite::before { content: "\2014\00a0"; }
+.bundle-together .bundle-fine { margin: 0; font-size: 11px; color: var(--bark); }
+.bundle-placeholder-btn { display: block; width: 100%; padding: 16px; border: 0; border-radius: 12px; background: var(--deep-teal); color: var(--warm-white); font: 500 16px 'Outfit', sans-serif; cursor: not-allowed; }
+.bundle-preview-note { margin: 6px 0 0; font-size: 12px; color: var(--alert-red); text-align: center; }
+@media (max-width: 600px) {
+  .bundle-panel { grid-template-columns: 72px 1fr; }
+  .bundle-panel img { width: 72px; height: 72px; }
+}
+
 /* Awards strip, directly under the hero Buy Button */
 .awards-strip { margin: 4px 0 20px; padding: 16px 18px; background: var(--warm-white); border: 1px solid var(--linen); border-radius: 14px; text-align: center; }
 .awards-strip-heading { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--bark); margin: 0 0 12px; }
@@ -604,17 +644,64 @@ function closeMobileNav() {
     <p class="product-subtitle">SightAware™ by Nonnanest</p>
     <p class="product-tagline">The only offline baby wellness monitor. Contactless skin temperature awareness. No WiFi. No app. No subscription.</p>
 
+    <!-- Newborn Bundle choice. Hidden until NN_BUNDLE.live (script near the
+         Buy Button). Preview: /shop/?nnbundle=preview. Deep link to the
+         bundle: /shop/?option=bundle -->
+    <fieldset class="buy-options" id="buyOptions" hidden>
+      <legend>Choose your order</legend>
+      <label class="buy-option">
+        <input type="radio" name="nnBuy" value="monitor" checked>
+        <span class="buy-option-body">
+          <span class="buy-option-head"><span class="buy-option-name">SightAware™</span><span class="buy-option-price">$329</span></span>
+          <span class="buy-option-desc">Camera, 5-inch parent display and mounts</span>
+        </span>
+      </label>
+      <label class="buy-option">
+        <input type="radio" name="nnBuy" value="bundle">
+        <span class="buy-option-body">
+          <span class="buy-option-head"><span class="buy-option-name">Newborn Bundle<span class="buy-option-tag">Save $48</span></span><span class="buy-option-price"><s class="buy-option-was">$387</s> $339</span></span>
+          <span class="buy-option-desc">SightAware, a Sleep of Mind swaddle, and a newborn sleep guide (PDF)</span>
+        </span>
+      </label>
+    </fieldset>
+
     <div class="product-price">
       <span class="amount">$329</span>
+      <s class="was" id="bundleWas" hidden>$387</s>
       <span class="note">One-time purchase · Free shipping</span>
     </div>
     <p class="product-installment">Or <strong>4 payments of ~$82</strong> with Shop Pay Installments</p>
 
     <div class="product-shipping">Available now · Ships from Charleston, SC</div>
 
+    <div class="bundle-panel" id="bundlePanel" hidden>
+      <img src="https://cdn.shopify.com/s/files/1/0857/3337/6193/files/sleep_of_mind_swaddle.jpg?v=1794948747&amp;width=300" alt="A newborn in an arms-up Sleep of Mind swaddle, lying in a bassinet" width="96" height="96" loading="lazy">
+      <div>
+        <ul>
+          <li><strong>SightAware™ monitor</strong>, ships from Charleston, SC</li>
+          <li><strong>Sleep of Mind swaddle</strong> (0–3 months), ships separately</li>
+          <li><strong>The No-Guesswork Newborn Sleep Plan</strong>, a PDF guide emailed to you right after you order</li>
+        </ul>
+        <p class="bundle-ship">Arrives in two boxes. US shipping only.</p>
+      </div>
+      <!-- Each product claims only what it does itself. The breathing line is
+           Sleep of Mind's own copy, quoted verbatim (guide p.10); confirm it
+           with them before launch and don't paraphrase it into our voice. -->
+      <div class="bundle-together">
+        <h3>Better together</h3>
+        <p>SightAware reads your baby's skin temperature from above the crib, with nothing worn. Sleep of Mind's swaddle adds something you can see: a reflective band across the chest that shows up clearly on SightAware's night-vision screen.</p>
+        <blockquote>
+          <p>&ldquo;The reflective design on our sleepwear lets you see your child's body moving with each breath, giving you peace of mind with a glance at your existing night vision baby monitor.&rdquo;</p>
+          <cite>Sleep of Mind</cite>
+        </blockquote>
+        <p class="bundle-fine">SightAware does not monitor or alert on breathing or movement. Neither product is a medical device or reduces the risk of SIDS. Always place your baby on their back to sleep, and stop swaddling when your baby shows signs of rolling.</p>
+      </div>
+    </div>
+
     <!-- Shopify Buy Button (hero) -->
     <div class="shopify-buy-container">
       <div id='product-component-hero'></div>
+      <div id='product-component-hero-bundle' hidden></div>
     </div>
 
     <!-- Awards strip: sits under the Buy Button so it never pushes the button down -->
@@ -1247,6 +1334,7 @@ function closeMobileNav() {
   <!-- Shopify Buy Button (bottom CTA) -->
   <div class="shopify-buy-container">
     <div id='product-component-bottom'></div>
+    <div id='product-component-bottom-bundle' hidden></div>
   </div>
 
   <p class="bottom-disclaimer">SightAware is a wellness device, not a medical device. Skin temperature readings are for informational purposes only. For any health concerns, consult a pediatrician.</p>
@@ -1373,12 +1461,13 @@ function closeMobileNav() {
    * -------------------------------------------------------------------- */
   var lastCheckoutStartedAt = 0;
 
-  w.nnCheckoutStarted = function (component) {
+  // `product` is optional: the bundle's Buy Button passes NN_BUNDLE.
+  w.nnCheckoutStarted = function (component, product) {
     var now = Date.now();
     if (now - lastCheckoutStartedAt < 2000) { return; }
     lastCheckoutStartedAt = now;
 
-    var p = w.NN_PRODUCT;
+    var p = product || w.NN_PRODUCT;
     var variant = component && component.selectedVariant;
     var price = variant && variant.priceV2;
 
@@ -1411,6 +1500,132 @@ function closeMobileNav() {
     }
   };
 
+})(window, document);
+</script>
+
+<!-- ===== NEWBORN BUNDLE =====
+     SightAware + one Sleep of Mind swaddle (Shopify bundle product), plus
+     the Sleep Plan PDF, which Klaviyo emails after purchase ("NN Bundle:
+     Newborn Sleep Plan delivery" flow, triggered by the swaddle's product ID).
+
+     To launch:
+       1. Shopify: set the bundle product Active and publish it to the
+          Buy Button channel only.
+       2. Klaviyo: set the delivery flow and its email live.
+       3. Here: set live: true and deploy.
+     Before launch, /shop/?nnbundle=preview shows the layout with
+     placeholder buttons that can't check out. -->
+<script>
+(function (w, d) {
+  "use strict";
+
+  var BUNDLE = w.NN_BUNDLE = {
+    live: false,
+    id: "newborn-bundle",
+    shopifyProductId: "11171858841793",
+    name: "Newborn Bundle",
+    listPriceCents: 33900,
+    currency: "USD"
+  };
+
+  var preview = /[?&]nnbundle=preview\b/.test(location.search);
+  if (!BUNDLE.live && !preview) { return; }
+
+  var PAIRS = [
+    ["product-component-hero", "product-component-hero-bundle"],
+    ["product-component-bottom", "product-component-bottom-bundle"]
+  ];
+  var BUTTON_TEXT = "Order the Newborn Bundle · $339";
+
+  function byId(id) { return d.getElementById(id); }
+
+  function init() {
+    var options = byId("buyOptions");
+    if (!options) { return; }
+    options.hidden = false;
+
+    var amount = d.querySelector(".product-price .amount");
+    var installment = d.querySelector(".product-installment strong");
+    var panel = byId("bundlePanel");
+
+    function show(choice) {
+      var bundle = choice === "bundle";
+      amount.textContent = bundle ? "$339" : "$329";
+      // $387 = SightAware $329 + single swaddle $34 + Sleep Plan $24, the
+      // items' own prices. Matches the bundle's compare-at price in Shopify.
+      byId("bundleWas").hidden = !bundle;
+      installment.textContent = bundle ? "4 payments of ~$85" : "4 payments of ~$82";
+      panel.hidden = !bundle;
+      PAIRS.forEach(function (p) {
+        byId(p[0]).hidden = bundle;
+        byId(p[1]).hidden = !bundle;
+      });
+      if (bundle && typeof gtag === "function") {
+        gtag("event", "select_item", {
+          item_list_name: "shop_buy_options",
+          items: [{ item_id: BUNDLE.shopifyProductId, item_name: BUNDLE.name, price: BUNDLE.listPriceCents / 100 }]
+        });
+      }
+    }
+
+    options.addEventListener("change", function (e) {
+      if (e.target.name === "nnBuy") { show(e.target.value); }
+    });
+
+    // Links from ads, emails or partners can open on the bundle.
+    if (/[?&]option=bundle\b/.test(location.search)) {
+      options.querySelector('[value="bundle"]').checked = true;
+      show("bundle");
+    }
+
+    if (!BUNDLE.live) {
+      PAIRS.forEach(function (p) {
+        byId(p[1]).innerHTML =
+          '<button type="button" class="bundle-placeholder-btn" disabled>' + BUTTON_TEXT + "</button>" +
+          '<p class="bundle-preview-note">Preview only. Checkout turns on at launch.</p>';
+      });
+    }
+  }
+
+  if (d.readyState === "loading") {
+    d.addEventListener("DOMContentLoaded", init, { once: true });
+  } else {
+    init();
+  }
+
+  // Called from ShopifyBuyInit once the Buy Button UI is ready.
+  w.nnBundleMount = function (ui) {
+    if (!BUNDLE.live) { return; }
+    PAIRS.forEach(function (p) {
+      ui.createComponent("product", {
+        id: BUNDLE.shopifyProductId,
+        node: byId(p[1]),
+        moneyFormat: "%24%7B%7Bamount%7D%7D",
+        options: {
+          product: {
+            styles: {
+              product: { "@media (min-width: 601px)": { "max-width": "100%", "margin-left": "0px", "margin-bottom": "0px" } },
+              button: {
+                "font-family": "Outfit, sans-serif", "font-size": "16px", "font-weight": "500",
+                "padding-top": "16px", "padding-bottom": "16px", "color": "#FAF8F5",
+                ":hover": { "color": "#FAF8F5", "background-color": "#559092" },
+                "background-color": "#3D6B6D", "border-radius": "12px",
+                ":focus": { "background-color": "#559092" }
+              }
+            },
+            buttonDestination: "checkout",
+            events: {
+              openCheckout: function (component) {
+                if (w.nnCheckoutStarted) { w.nnCheckoutStarted(component, BUNDLE); }
+              }
+            },
+            contents: { img: false, title: false, price: false },
+            text: { button: BUTTON_TEXT }
+          }
+        }
+      });
+    });
+  };
 })(window, document);
 </script>
 
@@ -1584,6 +1799,9 @@ function closeMobileNav() {
           }
         }
       });
+
+      // Newborn Bundle buttons (only once NN_BUNDLE.live is true).
+      if (window.nnBundleMount) { window.nnBundleMount(ui); }
 
     });
   }
