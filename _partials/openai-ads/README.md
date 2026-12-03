@@ -60,7 +60,12 @@ never sees a link click and the checkout used to start a new GA4 session
 link so `_gl` is built by gtag itself. It is synchronous (well under 1 ms) and
 returns the URL unchanged if gtag or the `_ga` cookie is missing. The linker
 domains come from GA4 admin; the live tag lists `nonnanest.com`,
-`nonnanest.myshopify.com` and `cdu13a-bk.myshopify.com`.
+`nonnanest.myshopify.com` and `cdu13a-bk.myshopify.com`. `_gl` is only ever
+added for those hosts and `shop.app` (or their subdomains); any other host gets
+the URL unchanged, because GA4's own rule is a loose "contains nonnanest.com".
+gtag's decorated URL is used as-is, so existing query parameters are never
+re-encoded. The client/session ID lookup for checkout attributes gives up
+after 300 ms, and checkout then proceeds without those IDs.
 This adds no GA4 event: `purchase` still comes only from the channel.
 
 ### Why GA4 is not in the custom pixel

@@ -158,7 +158,7 @@
       var settled = false;
       var timer = w.setTimeout(function () {
         if (!settled) { settled = true; resolve(""); }
-      }, timeoutMs || 700);
+      }, timeoutMs || 300);
       try {
         w.gtag("get", GA_MEASUREMENT_ID, field, function (value) {
           if (settled) { return; }
@@ -229,19 +229,43 @@
       if (!cookie("_ga")) { return url; }
       var target = new URL(url, w.location.href);
       if (target.searchParams.get("_gl")) { return url; }
+      // Only our own checkout hosts ever get _gl, so the visitor's GA/Ads IDs
+      // never go to anyone else. (GA4 admin's own domain rule is a loose
+      // "contains nonnanest.com", which would also match lookalike hosts.)
+      if (!isLinkerHost(target.hostname)) { return url; }
 
-      var gl = new URL(gtagDecorate(target.toString())).searchParams.get("_gl");
-      if (!gl) {
-        // Checkout host not in GA4's cross-domain list: borrow the _gl value
-        // gtag builds for a host that is. _gl is not bound to a domain.
-        gl = new URL(gtagDecorate(LINKER_PROBE_URL)).searchParams.get("_gl");
-      }
+      // Normal path: gtag decorated the checkout URL itself. Use its result
+      // as-is so the existing query string is never re-encoded.
+      var decorated = gtagDecorate(target.href);
+      if (new URL(decorated).searchParams.get("_gl")) { return decorated; }
+
+      // Backup path: host is ours but not in GA4's cross-domain list (e.g.
+      // shop.app). Borrow the _gl gtag builds for a host that is; _gl is not
+      // bound to a domain.
+      var gl = new URL(gtagDecorate(LINKER_PROBE_URL)).searchParams.get("_gl");
       if (!gl) { return url; }
-      target.searchParams.set("_gl", gl);
-      return target.toString();
+      return appendParam(url, "_gl", gl);
     } catch (e) {
       return url;
     }
+  }
+
+  var LINKER_HOSTS = ["nonnanest.com", "nonnanest.myshopify.com", "cdu13a-bk.myshopify.com", "shop.app"];
+
+  function isLinkerHost(hostname) {
+    var host = String(hostname || "").toLowerCase();
+    return LINKER_HOSTS.some(function (h) {
+      return host === h || host.slice(-(h.length + 1)) === "." + h;
+    });
+  }
+
+  // Append one query parameter without re-serializing the rest of the URL.
+  function appendParam(url, key, value) {
+    var hashAt = url.indexOf("#");
+    var base = hashAt === -1 ? url : url.slice(0, hashAt);
+    var hash = hashAt === -1 ? "" : url.slice(hashAt);
+    var sep = base.indexOf("?") === -1 ? "?" : (/[?&]$/.test(base) ? "" : "&");
+    return base + sep + encodeURIComponent(key) + "=" + encodeURIComponent(value) + hash;
   }
 
   /* ---------------- Standard ecommerce events ---------------------- */
