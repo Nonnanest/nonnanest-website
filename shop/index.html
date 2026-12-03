@@ -1451,6 +1451,26 @@ function closeMobileNav() {
             });
             input.customAttributes = current;
             return create(input);
+          })
+          .then(function (created) {
+            // Add GA4's _gl linker so the checkout session continues the
+            // visit that started it (the SDK redirects to webUrl in script,
+            // so gtag never sees a link click). Built right before the
+            // redirect because _gl expires after ~2 minutes. Synchronous and
+            // fail-open: on any problem the SDK gets the original checkout.
+            try {
+              var url = created && created.webUrl;
+              var linked = url && window.nnAnalytics && window.nnAnalytics.linkerUrl
+                ? window.nnAnalytics.linkerUrl(url)
+                : url;
+              if (linked && linked !== url) {
+                try { created.webUrl = linked; } catch (e) { /* read-only */ }
+                if (created.webUrl !== linked) {
+                  created = Object.assign({}, created, { webUrl: linked });
+                }
+              }
+            } catch (e) { /* keep the unmodified checkout */ }
+            return created;
           });
       };
     })(client.checkout);

@@ -199,6 +199,51 @@
     });
   }
 
+  /* ---------------- GA4 cross-domain linker ------------------------ */
+  // The Buy Button redirects to Shopify's checkout in script, so there is no
+  // link click for gtag's auto-linker to decorate. gtag no longer exposes a
+  // public linker API (google_tag_data.glBridge is gone), so let gtag decorate
+  // a throwaway link: its auto-linker listens for mousedown on <a> elements
+  // whose host matches the cross-domain list in GA4 admin, and appends _gl
+  // with its own cookie encoding and fingerprint hash. Synchronous, and
+  // fails open: any problem returns the URL unchanged.
+  var LINKER_PROBE_URL = "https://cdu13a-bk.myshopify.com/";
+
+  function gtagDecorate(url) {
+    var a = d.createElement("a");
+    a.href = url;
+    a.style.display = "none";
+    a.setAttribute("aria-hidden", "true");
+    (d.body || d.documentElement).appendChild(a);
+    try {
+      a.dispatchEvent(new MouseEvent("mousedown", { bubbles: true, cancelable: true }));
+      return a.href;
+    } finally {
+      a.parentNode.removeChild(a);
+    }
+  }
+
+  function linkerUrl(url) {
+    try {
+      if (!url || typeof w.gtag !== "function") { return url; }
+      if (!cookie("_ga")) { return url; }
+      var target = new URL(url, w.location.href);
+      if (target.searchParams.get("_gl")) { return url; }
+
+      var gl = new URL(gtagDecorate(target.toString())).searchParams.get("_gl");
+      if (!gl) {
+        // Checkout host not in GA4's cross-domain list: borrow the _gl value
+        // gtag builds for a host that is. _gl is not bound to a domain.
+        gl = new URL(gtagDecorate(LINKER_PROBE_URL)).searchParams.get("_gl");
+      }
+      if (!gl) { return url; }
+      target.searchParams.set("_gl", gl);
+      return target.toString();
+    } catch (e) {
+      return url;
+    }
+  }
+
   /* ---------------- Standard ecommerce events ---------------------- */
   function productValues(product, quantity, unitCents, currency) {
     var qty = Number(quantity) || 1;
@@ -280,7 +325,8 @@
     pageViewed: pageViewed,
     viewItem: viewItem,
     beginCheckout: beginCheckout,
-    checkoutAttributes: checkoutAttributes
+    checkoutAttributes: checkoutAttributes,
+    linkerUrl: linkerUrl
   };
 
 })(window, document);

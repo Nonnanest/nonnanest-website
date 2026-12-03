@@ -50,6 +50,19 @@ change the snippet site-wide.
 Never add GA4 back into the custom pixel while the channel is installed — every
 purchase would count twice.
 
+### GA4 session hand-off into checkout (`_gl`)
+
+The Buy Button redirects to checkout in script, so gtag's cross-domain linker
+never sees a link click and the checkout used to start a new GA4 session
+(purchases landed in "Unassigned"). The `client.checkout.create` wrapper in
+`shop/index.html` now passes `checkout.webUrl` through
+`nnAnalytics.linkerUrl()` (`js/oaiq.js`), which has gtag decorate a hidden
+link so `_gl` is built by gtag itself. It is synchronous (well under 1 ms) and
+returns the URL unchanged if gtag or the `_ga` cookie is missing. The linker
+domains come from GA4 admin; the live tag lists `nonnanest.com`,
+`nonnanest.myshopify.com` and `cdu13a-bk.myshopify.com`.
+This adds no GA4 event: `purchase` still comes only from the channel.
+
 ### Why GA4 is not in the custom pixel
 
 It was, briefly, and it could not work. Shopify runs custom pixels in a sandbox
