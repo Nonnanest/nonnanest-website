@@ -237,7 +237,7 @@
     modal.innerHTML = '' +
       '<div class="nn-dialog" role="dialog" aria-modal="true" aria-labelledby="nn-offer-title" tabindex="-1">' +
         '<button type="button" class="nn-dialog-x" aria-label="Close">&times;</button>' +
-        '<p class="nn-eyebrow">2026 NAPPA Award Winner</p>' +
+        '<p class="nn-eyebrow">2026 Award-Winning Baby Monitor</p>' +
         '<h2 id="nn-offer-title">$30 off SightAware&trade;</h2>' +
         '<p class="nn-lede">Get $30 off your first order, plus a few short notes on choosing a monitor ' +
           'and how SightAware works.</p>' +
