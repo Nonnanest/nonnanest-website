@@ -4,6 +4,10 @@
  * One script, two jobs:
  *   1. The "$30 off" side tab and pop-up, on every page except the ones
  *      listed in NO_TAB (the guide pages carry the form inline instead).
+ *      The pop-up also opens on its own, until the visitor signs up:
+ *        - 5 seconds after they land on the site (once per visit), and
+ *        - once more when they reach /shop/ after having seen it.
+ *      Add ?nnpopup=reset to a URL to clear those flags while testing.
  *   2. Any element marked data-nn-offer="guide" gets the same form inline.
  *
  * A sign-up goes to Klaviyo (Email List, which starts the welcome flow) with
@@ -28,6 +32,10 @@
 
   var SIGNED_UP = 'nn_offer_signed_up';   // localStorage: never show the tab again
   var DISMISSED = 'nn_offer_tab_hidden';  // sessionStorage: tab closed this visit
+  var AUTO_SHOWN = 'nn_offer_auto_shown';  // sessionStorage: 5-second pop-up shown this visit
+  var SHOP_SHOWN = 'nn_offer_shop_shown';  // sessionStorage: /shop/ repeat shown this visit
+  var AUTO_DELAY = 5000;  // ms after landing before the first pop-up
+  var SHOP_DELAY = 1500;  // ms after reaching /shop/ before the repeat
 
   // signup is the signup_source the welcome flow branches on: guide sign-ups
   // get email 1A, everything else 1B.
@@ -85,6 +93,7 @@
     '.nn-dialog{position:relative;width:100%;max-width:420px;max-height:calc(100vh - 32px);overflow:auto;' +
       'box-sizing:border-box;background:#FAF8F5;border-radius:18px;padding:28px 24px 22px;' +
       'box-shadow:0 12px 40px rgba(44,37,32,.25)}' +
+    '.nn-dialog:focus{outline:none}' +
     '.nn-dialog-x{position:absolute;top:10px;right:10px;width:36px;height:36px;border:0;background:transparent;' +
       'font-size:24px;line-height:1;color:#5C4F43;cursor:pointer;border-radius:50%}' +
     '.nn-dialog-x:hover{background:#EDE7DF}' +
@@ -220,18 +229,13 @@
     for (var i = 0; i < NO_TAB.length; i++) if (path.indexOf(NO_TAB[i]) === 0) return;
     // A sale banner from promo.js is showing a bigger offer; one at a time.
     if (window.nnPromo && window.nnPromo.active) return;
-    if (getFlag('localStorage', SIGNED_UP) || getFlag('sessionStorage', DISMISSED)) return;
-
-    var tab = document.createElement('div');
-    tab.className = 'nn-tab';
-    tab.innerHTML = '<button type="button" class="nn-tab-open" aria-haspopup="dialog">$30 OFF</button>' +
-      '<button type="button" class="nn-tab-x" aria-label="Hide the $30 off tab">&times;</button>';
+    if (getFlag('localStorage', SIGNED_UP)) return;
 
     var modal = document.createElement('div');
     modal.className = 'nn-modal';
     modal.hidden = true;
     modal.innerHTML = '' +
-      '<div class="nn-dialog" role="dialog" aria-modal="true" aria-labelledby="nn-offer-title">' +
+      '<div class="nn-dialog" role="dialog" aria-modal="true" aria-labelledby="nn-offer-title" tabindex="-1">' +
         '<button type="button" class="nn-dialog-x" aria-label="Close">&times;</button>' +
         '<p class="nn-eyebrow">2026 NAPPA Award Winner</p>' +
         '<h2 id="nn-offer-title">$30 off SightAware&trade;</h2>' +
@@ -240,37 +244,79 @@
         '<div class="nn-offer-slot"></div>' +
         '<p class="nn-fine">One code per customer. Valid for 60 days on SightAware.</p>' +
       '</div>';
-
-    document.body.appendChild(tab);
     document.body.appendChild(modal);
     mountForm(modal.querySelector('.nn-offer-slot'), 'site');
 
-    var opener = tab.querySelector('.nn-tab-open');
-    function open() {
+    // The side tab stays hidden for the visit once its own x is clicked;
+    // the timed pop-ups below still run until the visitor signs up.
+    var tab = null;
+    if (!getFlag('sessionStorage', DISMISSED)) {
+      tab = document.createElement('div');
+      tab.className = 'nn-tab';
+      tab.innerHTML = '<button type="button" class="nn-tab-open" aria-haspopup="dialog">$30 OFF</button>' +
+        '<button type="button" class="nn-tab-x" aria-label="Hide the $30 off tab">&times;</button>';
+      document.body.appendChild(tab);
+      tab.querySelector('.nn-tab-open').addEventListener('click', function () { open('tab'); });
+      tab.querySelector('.nn-tab-x').addEventListener('click', function () {
+        setFlag('sessionStorage', DISMISSED);
+        tab.remove();
+      });
+    }
+
+    var returnFocus = null;
+    function open(trigger) {
+      if (!modal.hidden) return;
+      returnFocus = document.activeElement;
       modal.hidden = false;
       document.documentElement.style.overflow = 'hidden';
-      var first = modal.querySelector('input');
-      (first || modal.querySelector('.nn-dialog-x')).focus();
-      if (typeof gtag === 'function') gtag('event', 'offer_tab_open', { page_path: location.pathname });
+      if (trigger === 'tab') {
+        var first = modal.querySelector('input');
+        (first || modal.querySelector('.nn-dialog-x')).focus();
+        if (typeof gtag === 'function') gtag('event', 'offer_tab_open', { page_path: location.pathname });
+      } else {
+        // Opened on its own: focus the dialog, not the email field, so a
+        // phone keyboard doesn't jump up over the offer.
+        modal.querySelector('.nn-dialog').focus();
+        if (typeof gtag === 'function') {
+          gtag('event', 'offer_popup_open', { trigger: trigger, page_path: location.pathname });
+        }
+      }
     }
     function close() {
       modal.hidden = true;
       document.documentElement.style.overflow = '';
-      if (document.body.contains(opener)) opener.focus();
+      if (returnFocus && document.body.contains(returnFocus) && returnFocus.focus) returnFocus.focus();
     }
-    opener.addEventListener('click', open);
-    tab.querySelector('.nn-tab-x').addEventListener('click', function () {
-      setFlag('sessionStorage', DISMISSED);
-      tab.remove();
-    });
     modal.querySelector('.nn-dialog-x').addEventListener('click', close);
     modal.addEventListener('click', function (e) { if (e.target === modal) close(); });
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && !modal.hidden) close();
     });
+
+    // Timed pop-ups. Each checks again when it fires, in case the visitor
+    // signed up through another form on the page in the meantime.
+    function autoOpen(flag, trigger) {
+      if (getFlag('localStorage', SIGNED_UP) || getFlag('sessionStorage', flag)) return;
+      if (!modal.hidden) return;
+      setFlag('sessionStorage', flag);
+      open(trigger);
+    }
+    if (!getFlag('sessionStorage', AUTO_SHOWN)) {
+      setTimeout(function () { autoOpen(AUTO_SHOWN, 'landing_5s'); }, AUTO_DELAY);
+    } else if (path.indexOf('/shop/') === 0) {
+      setTimeout(function () { autoOpen(SHOP_SHOWN, 'shop_page'); }, SHOP_DELAY);
+    }
   }
 
   function init() {
+    if (/[?&]nnpopup=reset\b/.test(location.search)) {
+      try {
+        sessionStorage.removeItem(AUTO_SHOWN);
+        sessionStorage.removeItem(SHOP_SHOWN);
+        sessionStorage.removeItem(DISMISSED);
+        localStorage.removeItem(SIGNED_UP);
+      } catch (e) { /* private mode */ }
+    }
     injectCss();
     var inline = document.querySelectorAll('[data-nn-offer]');
     for (var i = 0; i < inline.length; i++) {
