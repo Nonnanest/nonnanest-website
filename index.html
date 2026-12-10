@@ -91,6 +91,11 @@
     },
     {
       "@type": "Question",
+      "name": "Can I set an alert for a low skin temperature reading?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Not today. The skin temperature alert on SightAware is for readings that go above the threshold you set. It doesn't alert on low readings. SightAware still helps you keep an eye on a cool nursery. The parent screen shows your baby's skin temperature and the room temperature, both read at the crib. Over a few nights you'll learn your baby's usual range. That makes it easier to tell when a reading is lower than normal. When it is, check the room, the bedding and how your baby is dressed. If the reading falls below about 94°F, the screen shows a triangle symbol instead of a number. This means SightAware can't get a skin temperature reading. Usually the camera can't see enough of your baby's skin: the camera may be too far away, the distance setting may be off, or your baby may be mostly covered. Mounting the camera 3 to 4 feet directly above the crib gives the most reliable readings. We hear from parents who want a low-temperature alert, and we're looking into how to add one." }
+    },
+    {
+      "@type": "Question",
       "name": "Is there a monthly subscription?",
       "acceptedAnswer": { "@type": "Answer", "text": "No. SightAware is a one-time purchase of $329. All features — skin temperature awareness, video monitoring, two-way audio, night vision, lullabies, room climate tracking — are included. No accounts, no tiers, no recurring fees." }
     },
@@ -103,6 +108,11 @@
       "@type": "Question",
       "name": "What's in the box?",
       "acceptedAnswer": { "@type": "Answer", "text": "Everything you need: the SightAware nursery camera with infrared sensing, the 5\" HD parent handheld display, crib mount, wall mount, power cables, and a quick start guide. Mount the camera directly above the crib facing downward for the best view and most accurate readings. Setup takes about five minutes." }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the camera need to be plugged into the wall?",
+      "acceptedAnswer": { "@type": "Answer", "text": "The camera runs on wired power and is designed to be plugged in. In our own testing, it also runs from a standard USB power bank. A 10,000 mAh power bank ran the camera for 15 hours and still had about half its charge left. For a full night, use a power bank of at least 7,500 mAh, which should give you 12 hours or more, and recharge it during the day. Wherever the power comes from, keep the power bank and every cord out of your baby's reach, at least 3 feet from the crib." }
     }
   ]
 }
@@ -821,8 +831,9 @@ nav {
 .faq-question svg { width: 20px; height: 20px; color: var(--clay); transition: transform 0.3s; flex-shrink: 0; }
 .faq-item.open .faq-question svg { transform: rotate(45deg); }
 .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.4s ease, padding 0.3s ease; }
-.faq-item.open .faq-answer { max-height: 400px; padding-top: 16px; }
+.faq-item.open .faq-answer { max-height: 1200px; padding-top: 16px; }
 .faq-answer p { font-size: 15px; color: var(--earth); line-height: 1.7; }
+.faq-answer p + p { margin-top: 12px; }
 
 /* ===== FOUNDER ===== */
 .founder-section { background: var(--cream); border-top: 1px solid var(--linen); border-bottom: 1px solid var(--linen); }
@@ -2049,6 +2060,19 @@ footer { background: var(--charcoal); color: var(--warm-sand); padding: 80px 48p
 
     <div class="faq-item">
       <div class="faq-question" onclick="this.parentElement.classList.toggle('open')">
+        Can I set an alert for a low skin temperature reading?
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      </div>
+      <div class="faq-answer">
+        <p>Not today. The skin temperature alert on SightAware is for readings that go above the threshold you set. It doesn't alert on low readings.</p>
+        <p>SightAware still helps you keep an eye on a cool nursery. The parent screen shows your baby's skin temperature and the room temperature, both read at the crib. Over a few nights you'll learn your baby's usual range. That makes it easier to tell when a reading is lower than normal. When it is, check the room, the bedding and how your baby is dressed.</p>
+        <p>If the reading falls below about 94°F, the screen shows a triangle symbol instead of a number. This means SightAware can't get a skin temperature reading. Usually the camera can't see enough of your baby's skin: the camera may be too far away, the distance setting may be off, or your baby may be mostly covered. Mounting the camera 3 to 4 feet directly above the crib gives the most reliable readings.</p>
+        <p>We hear from parents who want a low-temperature alert, and we're looking into how to add one.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question" onclick="this.parentElement.classList.toggle('open')">
         Is there a monthly subscription?
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
       </div>
@@ -2074,6 +2098,16 @@ footer { background: var(--charcoal); color: var(--warm-sand); padding: 80px 48p
       </div>
       <div class="faq-answer">
         <p>Everything you need: the SightAware nursery camera with infrared sensing, the 5" HD parent handheld display, crib mount, wall mount, power cables, and a quick start guide. Mount the camera directly above the crib facing downward for the best view and most accurate readings. Setup takes about five minutes.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question" onclick="this.parentElement.classList.toggle('open')">
+        Does the camera need to be plugged into the wall?
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      </div>
+      <div class="faq-answer">
+        <p>The camera runs on wired power and is designed to be plugged in. In our own testing, it also runs from a standard USB power bank. A 10,000 mAh power bank ran the camera for 15 hours and still had about half its charge left. For a full night, use a power bank of at least 7,500 mAh, which should give you 12 hours or more, and recharge it during the day. Wherever the power comes from, keep the power bank and every cord out of your baby's reach, at least 3 feet from the crib.</p>
       </div>
     </div>
   </div>
