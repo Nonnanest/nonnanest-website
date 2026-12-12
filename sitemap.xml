@@ -226,12 +226,17 @@
   </url>
   <url>
     <loc>https://www.nonnanest.com/privacy-policy/</loc>
-    <lastmod>2026-10-29</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <priority>0.3</priority>
   </url>
   <url>
     <loc>https://www.nonnanest.com/terms/</loc>
     <lastmod>2026-10-27</lastmod>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://www.nonnanest.com/sms-terms/</loc>
+    <lastmod>2026-12-11</lastmod>
     <priority>0.3</priority>
   </url>
 
