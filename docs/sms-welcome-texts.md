@@ -1,7 +1,9 @@
 # SMS welcome texts ($30 code)
 
-Drafts for Klaviyo, to go live once the toll-free number is verified and the
-phone step in `js/offer.js` is switched on (`SMS_ENABLED`).
+**Built in Klaviyo as a draft (2026-12-13):** flow `R6PtUq`,
+https://www.klaviyo.com/flow/R6PtUq/edit. All four texts are in draft. The
+toll-free number +1 855-979-9122 is approved. Go live by setting the texts to
+Live, then switching on the phone step in `js/offer.js` (`SMS_ENABLED`).
 
 ## Flow setup
 
@@ -14,18 +16,21 @@ inside that flow would skip almost everyone.
 - **Trigger:** metric "Subscribed to SMS Marketing" (fires after they reply Y)
 - **Every SMS message:** quiet hours ON, smart sending OFF for Text 1 (they
   are waiting for it), ON for the rest. Shorten links ON. UTM tracking ON.
-- **Org prefix:** set to `Nonnanest:` in SMS settings, then delete it from the
-  drafts below if Klaviyo adds it automatically (otherwise it shows twice).
+- **Org prefix:** `Nonnanest` is set in SMS settings and Klaviyo adds it to
+  every text, so the bodies in the flow leave out the `Nonnanest:` shown below.
+- **Opt-out line:** Klaviyo appends "Text STOP to opt-out" to Text 1 only.
+- **Re-entry:** once per profile, ever.
 
 ```
 Trigger: Subscribed to SMS Marketing
   └ Conditional split: signup_source equals "guide"
       ├ YES → Text 1A (GUIDE30)
       └ NO  → Text 1B (SITE30)
-  └ Wait 57 days
-  └ Filter: Placed Order zero times since starting this flow
-  └ Text 2 (code expires in 3 days)
+  └ Each branch: Wait 57 days → Text 2 (send only if Placed Order zero times, all time)
 ```
+
+Klaviyo branches can't rejoin, so Text 2 appears twice (2A and 2B) with the
+same wording.
 
 Text 2 goes on day 57, not 53, so it lands a few days after the "expires in a
 week" email instead of on the same day.
