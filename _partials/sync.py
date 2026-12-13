@@ -51,6 +51,7 @@ PAGES = [
     "returns/index.html",
     "privacy-policy/index.html",
     "terms/index.html",
+    "sms-terms/index.html",
     "guide/index.html",
     "story/index.html",
     "wellness/index.html",
