@@ -23,11 +23,15 @@ match.
 - **Trigger:** metric "Coupon Assigned", where CouponKey is SITE30 or GUIDE30
 - **Wait 5 minutes:** the code is assigned when the welcome email sends, often
   a few seconds before the visitor has typed their phone number. The wait gives
-  them time to finish the phone step before consent is checked. Anyone who
+  them time to finish the phone step before the flow looks for a number. Anyone who
   gives a number later than 5 minutes after signing up gets the code by email
   only.
-- **SMS consent split:** only profiles subscribed to SMS go on; everyone else
-  (most sign-ups, who skip the phone step) leaves the flow quietly.
+- **Phone number split:** profiles with a phone number go on; everyone else
+  (most sign-ups, who skip the phone step) leaves the flow quietly. It checks
+  for a number, not consent: the visitor agrees to texts on the phone step,
+  and Klaviyo itself never sends a marketing text without SMS consent. A
+  "can receive SMS marketing" split was tried first and left profiles stuck
+  at the split, so don't switch back to it.
 - **Sign-up is single opt-in:** the site subscribes the number directly, so
   there is no "Reply Y" step.
 - **Every SMS message:** quiet hours ON, smart sending OFF for Text 1 (they
@@ -40,7 +44,7 @@ match.
 ```
 Trigger: Coupon Assigned (CouponKey is SITE30 or GUIDE30)
   └ Wait 5 minutes
-  └ Conditional split: can receive SMS marketing (subscribed)
+  └ Conditional split: phone number is set
       └ NO → exit
       └ YES → Trigger split: CouponKey equals GUIDE30
           ├ YES → Text 1A
