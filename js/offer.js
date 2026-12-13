@@ -18,8 +18,8 @@
  * with one shared event id so each platform can deduplicate.
  *
  * Optional SMS step: once the email sign-up succeeds, the thank-you screen
- * can ask for a mobile number so the code is texted too. It is switched off
- * (SMS_ENABLED) until Klaviyo has a verified sending number. A phone sign-up
+ * can ask for a mobile number so the code is texted too (SMS_ENABLED; set it
+ * to false to hide the step). A phone sign-up
  * is a second, separate Klaviyo subscription, so a failure there never
  * touches the email sign-up, and it fires GA4 `sms_opt_in` only (it is not
  * another lead). Add ?nnsms=on to a URL to preview the step for the visit,
@@ -33,9 +33,8 @@
   var KLAVIYO_COMPANY = 'WZWyAb';
   var KLAVIYO_LIST = 'TUKPBA';
 
-  // Turn on once Klaviyo SMS is set up (verified toll-free number, double
-  // opt-in on) and /sms-terms/ is live.
-  var SMS_ENABLED = false;
+  // On since 2026-12-13: toll-free number approved, Klaviyo flow R6PtUq live.
+  var SMS_ENABLED = true;
 
   // Pages that show no side tab: the guide pages have the form inline, and
   // the rest are for people who already own one or are mid-task.
