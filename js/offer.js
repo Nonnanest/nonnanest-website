@@ -114,6 +114,12 @@
     '.nn-dialog-x{position:absolute;top:10px;right:10px;width:36px;height:36px;border:0;background:transparent;' +
       'font-size:24px;line-height:1;color:#5C4F43;cursor:pointer;border-radius:50%}' +
     '.nn-dialog-x:hover{background:#EDE7DF}' +
+    '.nn-dialog-img{display:block;width:calc(100% + 48px);max-width:none;height:auto;' +
+      'object-fit:cover;object-position:50% 35%;margin:-28px -24px 20px;border-radius:18px 18px 0 0;' +
+      'aspect-ratio:2009/1875;background:#EDE7DF}' +
+    '.nn-dialog-img + .nn-eyebrow{margin-top:0}' +
+    '@media (max-height:760px){.nn-dialog-img{max-height:30vh}}' +
+    '.nn-dialog .nn-dialog-x{z-index:1;background:rgba(250,248,245,.85)}' +
     '.nn-eyebrow{margin:0 0 6px;font-family:Outfit,system-ui,sans-serif;font-size:12px;letter-spacing:.14em;' +
       'text-transform:uppercase;font-weight:500;color:#2E5D57}' +
     '.nn-dialog h2{font-family:Fraunces,Georgia,serif;font-weight:400;font-size:28px;line-height:1.15;' +
@@ -348,6 +354,8 @@
     modal.innerHTML = '' +
       '<div class="nn-dialog" role="dialog" aria-modal="true" aria-labelledby="nn-offer-title" tabindex="-1">' +
         '<button type="button" class="nn-dialog-x" aria-label="Close">&times;</button>' +
+        '<img class="nn-dialog-img" src="/images/offer-popup-handheld.jpg" width="840" height="784" ' +
+          'alt="SightAware handheld display showing a sleeping baby with skin and room temperature readings">' +
         '<p class="nn-eyebrow">2026 Award-Winning Baby Monitor</p>' +
         '<h2 id="nn-offer-title">$30 off SightAware&trade;</h2>' +
         '<p class="nn-lede">Get $30 off your first order, plus a few short notes on choosing a monitor ' +
