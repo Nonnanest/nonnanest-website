@@ -3,40 +3,54 @@
 
 # SMS welcome texts ($30 code)
 
-**Built in Klaviyo as a draft (2026-12-13):** flow `R6PtUq`,
-https://www.klaviyo.com/flow/R6PtUq/edit. All four texts are in draft. The
-toll-free number +1 855-979-9122 is approved. Go live by setting the texts to
-Live, then switching on the phone step in `js/offer.js` (`SMS_ENABLED`).
+**Live flow: `SLnkNv`** (https://www.klaviyo.com/flow/SLnkNv/edit), built
+2026-12-13. Toll-free number +1 855-979-9122 (approved). The phone step in
+`js/offer.js` is on (`SMS_ENABLED`).
+
+The first version (`R6PtUq`) used `{% coupon_code %}` in the texts, which hands
+out a second, different code on top of the welcome email's code: two $30 codes
+per person. It is switched off. Never use `{% coupon_code %}` in the SMS flow.
 
 ## Flow setup
 
-**New flow, not a step in the email welcome series.** The email series starts
-the moment someone joins the Email List. The phone number arrives a few
-seconds later, and SMS consent only exists once they reply Y, so an SMS step
-inside that flow would skip almost everyone.
+**The text reuses the welcome email's code.** When Welcome 1A/1B renders its
+`{% coupon_code %}` tag, Klaviyo records a "Coupon Assigned" event with the
+exact code (`UniqueCode`) and the pool (`CouponKey`). The SMS flow is triggered
+by that event and prints `{{ event.UniqueCode }}`, so email and text always
+match.
 
-- **Name:** NN SMS Welcome ($30 code)
-- **Trigger:** metric "Subscribed to SMS Marketing" (fires as soon as the number is submitted: the API subscription is single opt-in, so there is no "Reply Y" step)
+- **Name:** NN SMS Welcome ($30 code, same as email)
+- **Trigger:** metric "Coupon Assigned", where CouponKey is SITE30 or GUIDE30
+- **Wait 5 minutes:** the code is assigned when the welcome email sends, often
+  a few seconds before the visitor has typed their phone number. The wait gives
+  them time to finish the phone step before consent is checked. Anyone who
+  gives a number later than 5 minutes after signing up gets the code by email
+  only.
+- **SMS consent split:** only profiles subscribed to SMS go on; everyone else
+  (most sign-ups, who skip the phone step) leaves the flow quietly.
+- **Sign-up is single opt-in:** the site subscribes the number directly, so
+  there is no "Reply Y" step.
 - **Every SMS message:** quiet hours ON, smart sending OFF for Text 1 (they
-  are waiting for it), ON for the rest. Shorten links ON. UTM tracking ON.
+  are waiting for it), ON for Text 2. Shorten links ON.
 - **Org prefix:** `Nonnanest` is set in SMS settings and Klaviyo adds it to
   every text, so the bodies in the flow leave out the `Nonnanest:` shown below.
 - **Opt-out line:** Klaviyo appends "Text STOP to opt-out" to Text 1 only.
 - **Re-entry:** once per profile, ever.
 
 ```
-Trigger: Subscribed to SMS Marketing
-  └ Conditional split: signup_source equals "guide"
-      ├ YES → Text 1A (GUIDE30)
-      └ NO  → Text 1B (SITE30)
-  └ Each branch: Wait 57 days → Text 2 (send only if Placed Order zero times, all time)
+Trigger: Coupon Assigned (CouponKey is SITE30 or GUIDE30)
+  └ Wait 5 minutes
+  └ Conditional split: can receive SMS marketing (subscribed)
+      └ NO → exit
+      └ YES → Trigger split: CouponKey equals GUIDE30
+          ├ YES → Text 1A
+          └ NO  → Text 1B
+          └ Each branch: Wait 57 days → Text 2 (only if Placed Order zero times, all time)
 ```
 
 Klaviyo branches can't rejoin, so Text 2 appears twice (2A and 2B) with the
-same wording.
-
-Text 2 goes on day 57, not 53, so it lands a few days after the "expires in a
-week" email instead of on the same day.
+same wording. Text 2 goes on day 57 so it lands a few days after the "expires
+in a week" email (day 53) instead of on the same day.
 
 ## Keep texts plain
 
@@ -48,32 +62,28 @@ send. Klaviyo shows the segment count in the editor; aim for 1 to 2.
 ## Text 1A: guide sign-ups
 
 ```
-Nonnanest: Here's the $30 code we promised with the buying guide: {% coupon_code 'GUIDE30' %}
+Nonnanest: Here's the $30 code we promised with the buying guide: {{ event.UniqueCode }}
 
-Good for 60 days on SightAware. Enter it at checkout: https://www.nonnanest.com/shop/
+It's the same code as in your email, good for 60 days on SightAware. Enter it at checkout: https://www.nonnanest.com/shop/
 ```
 
 ## Text 1B: everyone else (site pop-up, homepage)
 
 ```
-Nonnanest: Thanks for signing up. Your $30 SightAware code is {% coupon_code 'SITE30' %}
+Nonnanest: Thanks for signing up. Your $30 SightAware code is {{ event.UniqueCode }}
 
-It's good for 60 days. Enter it at checkout: https://www.nonnanest.com/shop/
+It's the same code as in your email, good for 60 days. Enter it at checkout: https://www.nonnanest.com/shop/
 ```
 
 ## Text 2: code expiring (day 57, no purchase yet)
 
 ```
-Nonnanest: Heads-up, your $30 SightAware code expires in 3 days. It's in our first text to you. https://www.nonnanest.com/shop/
+Nonnanest: Heads-up, your $30 SightAware code {{ event.UniqueCode }} expires in 3 days. https://www.nonnanest.com/shop/
 ```
 
 ## Settings texts (Klaviyo SMS settings)
 
-**Double opt-in request** (sent right after they enter their number):
-
-```
-Nonnanest: Reply Y to confirm texts from us, starting with your $30 SightAware code. Msg frequency varies. Msg & data rates may apply. Reply HELP for help, STOP to cancel.
-```
+No double opt-in request: site sign-ups are single opt-in (see Flow setup).
 
 **HELP reply:**
 
@@ -81,20 +91,14 @@ Nonnanest: Reply Y to confirm texts from us, starting with your $30 SightAware c
 Nonnanest: Need help? Email support@nonnanest.com. Msg frequency varies. Msg & data rates may apply. Reply STOP to cancel.
 ```
 
-If Klaviyo also sends its own "you're subscribed" text after the Y reply,
+If Klaviyo sends its own "you're subscribed" text when a number is added,
 turn it off or keep it to one line, so Text 1 isn't the second text in a row.
 
-## Check before going live
+## Testing
 
-1. **One code or two?** The welcome email already gives each person a unique
-   SITE30 or GUIDE30 code. Text 1 will most likely give them a second one. Test with
-   your own email and phone: if the codes differ, each one works once, so a
-   person could use $30 off on two orders. If that matters, ask Klaviyo
-   support whether the SMS can reuse the code already assigned to the
-   profile.
-2. Send a test of each text to your own phone and check the segment count
-   and that the link opens /shop/.
-3. Then set `SMS_ENABLED = true` in `js/offer.js`.
+Sign up on the site with a new email and a phone number Klaviyo hasn't seen
+(re-entry is once per profile), between 8am and 8pm. Text 1 arrives about 5
+minutes later. Check that the code in the text matches the welcome email.
 
 ## Optional later: one mid-series text
 
