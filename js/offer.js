@@ -177,8 +177,7 @@
 
   var SMS_DONE_HTML = '' +
     '<div class="nn-offer-done nn-sms-form" role="status">' +
-      '<p><strong>Almost there.</strong> Reply Y to the text we just sent to confirm, ' +
-      'and your code will follow.</p>' +
+      '<p><strong>You\u2019re in.</strong> Your $30 code is on its way by text too.</p>' +
     '</div>';
 
   function smsOn() {

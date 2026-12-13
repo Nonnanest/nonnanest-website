@@ -16,7 +16,7 @@ seconds later, and SMS consent only exists once they reply Y, so an SMS step
 inside that flow would skip almost everyone.
 
 - **Name:** NN SMS Welcome ($30 code)
-- **Trigger:** metric "Subscribed to SMS Marketing" (fires after they reply Y)
+- **Trigger:** metric "Subscribed to SMS Marketing" (fires as soon as the number is submitted: the API subscription is single opt-in, so there is no "Reply Y" step)
 - **Every SMS message:** quiet hours ON, smart sending OFF for Text 1 (they
   are waiting for it), ON for the rest. Shorten links ON. UTM tracking ON.
 - **Org prefix:** `Nonnanest` is set in SMS settings and Klaviyo adds it to
