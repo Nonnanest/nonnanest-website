@@ -1,3 +1,6 @@
+{% raw %}
+<!-- raw: GitHub Pages runs Jekyll, which would read Klaviyo's {% coupon_code %} tags as Liquid and fail the build. -->
+
 # SMS welcome texts ($30 code)
 
 **Built in Klaviyo as a draft (2026-12-13):** flow `R6PtUq`,
@@ -104,3 +107,5 @@ Nonnanest: Still comparing monitors? Our buying guide covers the five questions 
 This one points to the guide instead of describing the skin temperature
 feature, because the brand guardrails require the wellness disclaimer
 wherever that feature is described, and it won't fit in a text.
+
+{% endraw %}
