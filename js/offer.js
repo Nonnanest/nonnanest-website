@@ -107,7 +107,8 @@
     '.nn-modal{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;' +
       'padding:16px;background:rgba(44,37,32,.45)}' +
     '.nn-modal[hidden]{display:none}' +
-    '.nn-dialog{position:relative;width:100%;max-width:420px;max-height:calc(100vh - 32px);overflow:auto;' +
+    '.nn-dialog{position:relative;width:100%;max-width:420px;max-height:calc(100vh - 32px);' +
+      'max-height:calc(100dvh - 32px);overflow:auto;' +
       'box-sizing:border-box;background:#FAF8F5;border-radius:18px;padding:28px 24px 22px;' +
       'box-shadow:0 12px 40px rgba(44,37,32,.25)}' +
     '.nn-dialog:focus{outline:none}' +
@@ -118,7 +119,11 @@
       'object-fit:cover;object-position:50% 35%;margin:-28px -24px 20px;border-radius:18px 18px 0 0;' +
       'aspect-ratio:2009/1875;background:#EDE7DF}' +
     '.nn-dialog-img + .nn-eyebrow{margin-top:0}' +
-    '@media (max-height:760px){.nn-dialog-img{max-height:30vh}}' +
+    // Show the whole image on phones: its headline sits at the top and the
+    // award badge at the bottom, so any crop loses one. The email field
+    // still lands in view on a phone. Only very short screens (landscape
+    // phones) crop, keeping the top.
+    '@media (max-height:560px){.nn-dialog-img{max-height:30vh;object-position:50% 0}}' +
     '.nn-dialog .nn-dialog-x{z-index:1;background:rgba(250,248,245,.85)}' +
     '.nn-eyebrow{margin:0 0 6px;font-family:Outfit,system-ui,sans-serif;font-size:12px;letter-spacing:.14em;' +
       'text-transform:uppercase;font-weight:500;color:#2E5D57}' +
