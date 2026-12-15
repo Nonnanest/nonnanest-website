@@ -1353,9 +1353,9 @@ function closeMobileNav() {
    * Amount and quantity come off the live Buy Button component, so a
    * quantity or price change is reflected without touching this code.
    *
-   * Deduped over a short window: the checkout can open in a popup, leaving
-   * the customer on /shop/, so a double-click must not double-count while a
-   * genuine second attempt still registers.
+   * Deduped over a short window: checkout opens in this tab (cart.popup is
+   * false), but the redirect waits on checkout creation, so a double-click
+   * must not double-count while a genuine second attempt still registers.
    * -------------------------------------------------------------------- */
   var lastCheckoutStartedAt = 0;
 
@@ -1526,6 +1526,12 @@ function closeMobileNav() {
               "button": "Order Now · $329"
             }
           },
+          // Open Shopify checkout in this tab. The SDK default (popup: true)
+          // opens a 400x600 window with no address bar on most browsers,
+          // which reads as a scam page and can be popup-blocked.
+          "cart": {
+            "popup": false
+          },
           "productSet": {
             "styles": {
               "products": {
@@ -1587,6 +1593,10 @@ function closeMobileNav() {
             "text": {
               "button": "Order Now · $329"
             }
+          },
+          // Same-tab checkout, as on the hero button above.
+          "cart": {
+            "popup": false
           }
         }
       });
