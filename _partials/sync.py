@@ -34,6 +34,7 @@ CSS_LINK = '<link rel="stylesheet" href="/css/site-chrome.css">'
 # Add new pages here as the site grows.
 PAGES = [
     "index.html",
+    "faq/index.html",
     "blog/index.html",
     "shop/index.html",
     "press/index.html",
