@@ -1,0 +1,40 @@
+/* Customer review carousel, used on / and /shop/ (js/reviews-carousel.js) */
+.rv-section { background: var(--warm-white); padding: 72px 24px 64px; }
+.rv-wrap { max-width: 1200px; margin: 0 auto; }
+.rv-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 28px; flex-wrap: wrap; }
+.rv-head h2 { font-family: 'Fraunces', serif; font-size: clamp(28px, 3.4vw, 40px); font-weight: 400; line-height: 1.1; color: var(--charcoal); margin: 0; letter-spacing: -0.01em; }
+.rv-track { display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; padding: 4px 2px 18px; scrollbar-width: none; }
+.rv-track::-webkit-scrollbar { display: none; }
+.rv-card { flex: 0 0 calc((100% - 40px) / 3); min-width: 0; scroll-snap-align: start; background: var(--cream); border: 1px solid var(--linen); border-radius: 16px; padding: 28px 28px 24px; display: flex; flex-direction: column; }
+.rv-card .review-header { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+.rv-card .review-stars { display: inline-flex; gap: 2px; color: var(--deep-teal); }
+.rv-card .review-stars svg { width: 18px; height: 18px; }
+.rv-card .review-verified { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; background: var(--teal-mist); border: 1px solid var(--pale-aqua); border-radius: 100px; font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 1.2px; text-transform: uppercase; color: var(--deep-teal); }
+.rv-card .review-verified svg { width: 11px; height: 11px; }
+.rv-card .review-body { font-family: 'Fraunces', serif; font-size: 18px; font-weight: 300; line-height: 1.55; color: var(--charcoal); font-style: italic; margin: 0 0 20px; flex: 1; }
+.rv-card .review-attribution { font-family: 'Outfit', sans-serif; font-size: 14px; font-weight: 500; color: var(--charcoal); margin: 0; }
+.rv-dots { display: flex; justify-content: center; gap: 8px; margin-top: 6px; }
+.rv-dots button { width: 8px; height: 8px; padding: 0; border: 0; border-radius: 50%; background: var(--warm-sand); cursor: pointer; }
+.rv-dots button[aria-current="true"] { background: var(--deep-teal); width: 22px; border-radius: 4px; }
+.rv-section .review-disclaimer { text-align: center; font-size: 12px; color: var(--earth); margin: 18px auto 0; opacity: 0.75; max-width: 560px; }
+@media (max-width: 900px) { .rv-card { flex-basis: calc((100% - 20px) / 2); } }
+@media (max-width: 600px) { .rv-card { flex-basis: 86%; } .rv-section { padding: 56px 20px 48px; } }
+
+.rv-summary { display: flex; align-items: center; gap: 14px; margin-top: 16px; }
+.rv-avg { font-family: 'Fraunces', serif; font-size: 44px; font-weight: 400; line-height: 1; color: var(--deep-teal); }
+.rv-avg-meta { display: flex; flex-direction: column; gap: 4px; font-family: 'Outfit', sans-serif; font-size: 14px; color: var(--earth); }
+.rv-summary .review-stars { display: inline-flex; gap: 2px; color: var(--deep-teal); }
+.rv-summary .review-stars svg { width: 18px; height: 18px; }
+.rv-dots { flex-wrap: wrap; }
+
+.rv-card .review-title { font-family: 'Outfit', sans-serif; font-size: 16px; font-weight: 600; color: var(--charcoal); margin: 0 0 8px; }
+.rv-stars-avg { position: relative; display: inline-block; width: 98px; height: 18px; }
+.rv-stars-avg .review-stars { position: absolute; left: 0; top: 0; white-space: nowrap; overflow: hidden; }
+.rv-stars-avg .rv-fill { width: 0; }
+.rv-stars-avg .review-stars svg { flex: none; }
+
+.rv-eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 2.5px; text-transform: uppercase; color: var(--soft-teal); font-weight: 500; margin-bottom: 14px; }
+.rv-nav { display: flex; gap: 8px; flex-shrink: 0; }
+.rv-btn { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--clay); background: var(--warm-white); color: var(--charcoal); box-shadow: 0 1px 3px rgba(44,37,32,.08); cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background 0.2s ease, border-color 0.2s ease; }
+.rv-btn:hover { background: var(--teal-mist); border-color: var(--soft-teal); }
+.rv-btn svg { width: 16px; height: 16px; }
