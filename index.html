@@ -37,77 +37,6 @@
 <meta name="twitter:description" content="SightAware by Nonnanest is the only offline baby wellness monitor. Contactless skin temperature awareness, no WiFi, no app, no subscription.">
 <meta name="twitter:image" content="https://www.nonnanest.com/images/nonnanest-og.jpg">
 
-<!-- FAQ Schema -->
-<!-- PARTIAL:faq-schema-start -->
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "What makes SightAware the only offline baby wellness monitor?",
-      "acceptedAnswer": { "@type": "Answer", "text": "SightAware is the only baby monitor on the market that offers wellness insights, including contactless skin temperature awareness, without requiring WiFi, a companion app, a cloud account, or a subscription. Offline baby monitors exist, but none of them offer wellness insights. Wellness monitors exist, but all of them require WiFi and an app. SightAware sits in the middle: full wellness awareness, fully offline." }
-    },
-    {
-      "@type": "Question",
-      "name": "Does my baby need to wear anything?",
-      "acceptedAnswer": { "@type": "Answer", "text": "No. SightAware uses contactless sensing to read your baby's skin temperature from up to 4 feet away. Nothing touches your baby: no socks, no ankle bands, no clips, no straps. Mount the camera directly above the crib and it does the rest." }
-    },
-    {
-      "@type": "Question",
-      "name": "Does SightAware need WiFi?",
-      "acceptedAnswer": { "@type": "Answer", "text": "No. SightAware's camera connects directly to its own parent screen. Nothing passes through your home WiFi, the internet or the cloud. Video, sound and skin temperature readings go from the nursery to your parent screen and stop there." }
-    },
-    {
-      "@type": "Question",
-      "name": "How is SightAware different from wearable monitors?",
-      "acceptedAnswer": { "@type": "Answer", "text": "SightAware is the only monitor that reads skin temperature without anything on your baby. We also don't require WiFi, don't need an app or phone, and have no subscriptions. We're built for parents who want skin temperature awareness without putting anything on their baby." }
-    },
-    {
-      "@type": "Question",
-      "name": "What does SightAware actually measure?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Surface skin temperature, from up to four feet away, with no wearable and nothing touching your baby. It also reads the room temperature, because the room affects the skin. Both show on the display." }
-    },
-    {
-      "@type": "Question",
-      "name": "How accurate is the skin temperature reading?",
-      "acceptedAnswer": { "@type": "Answer", "text": "We test SightAware against a skin-temperature blackbody, a reference heat source built specifically for checking devices that read human skin. Its surface gives off heat the way skin does, and its own accuracy is backed by a NIST-traceable certificate. With the camera 3 to 4 feet above the crib and the nursery between 68 and 75°F, SightAware reads within 1°F at 96.8, 98.6 and 100.4°F. This is our own testing, and the certificate is available on request. SightAware can read from closer than 3 feet, but pediatric guidance, and ours, is to keep the camera at least 3 feet from your baby." }
-    },
-    {
-      "@type": "Question",
-      "name": "Why is skin temperature different from what a thermometer reads?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Skin runs cooler than the inside of the body, and how much cooler depends on the room. That's normal, and it's true of every contactless thermometer, including the one at your pediatrician's office. What matters for you isn't the exact gap. It's that skin temp goes up when your baby warms up. That's the change SightAware shows you." }
-    },
-    {
-      "@type": "Question",
-      "name": "Why doesn't the number match my thermometer?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Because they're measuring different things. Your thermometer reads inside. SightAware reads the surface. Neither one is wrong. SightAware shows you the change. It isn't a replacement for your thermometer." }
-    },
-    {
-      "@type": "Question",
-      "name": "What do I do if the reading looks high?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Check in. Look at layers, bedding, and the room. You know your baby. If something feels off, trust your instincts. Reach for your thermometer or call your pediatrician. Because every baby's baseline is different, you set your own alert threshold on the handheld, typically 2 to 3°F above your baby's usual reading." }
-    },
-    {
-      "@type": "Question",
-      "name": "Is there a monthly subscription?",
-      "acceptedAnswer": { "@type": "Answer", "text": "No. SightAware is a one-time purchase of $329. All features — skin temperature awareness, video monitoring, two-way audio, night vision, lullabies, room climate tracking — are included. No accounts, no tiers, no recurring fees." }
-    },
-    {
-      "@type": "Question",
-      "name": "Is SightAware a medical device?",
-      "acceptedAnswer": { "@type": "Answer", "text": "No. SightAware is a wellness device, not a medical device, and is not intended to diagnose, treat, cure, or prevent any disease or condition. Skin temperature readings are for informational purposes only to help parents monitor general wellness and comfort. For any health concerns, always consult a pediatrician or qualified healthcare provider." }
-    },
-    {
-      "@type": "Question",
-      "name": "What's in the box?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Everything you need: the SightAware nursery camera with infrared sensing, the 5\" HD parent handheld display, crib mount, wall mount, power cables, and a quick start guide. Mount the camera directly above the crib facing downward for the best view and most accurate readings. Setup takes about five minutes." }
-    }
-  ]
-}
-</script>
-<!-- PARTIAL:faq-schema-end -->
 
 
 <!-- Product Schema (SightAware) -->
@@ -821,8 +750,9 @@ nav {
 .faq-question svg { width: 20px; height: 20px; color: var(--clay); transition: transform 0.3s; flex-shrink: 0; }
 .faq-item.open .faq-question svg { transform: rotate(45deg); }
 .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.4s ease, padding 0.3s ease; }
-.faq-item.open .faq-answer { max-height: 400px; padding-top: 16px; }
+.faq-item.open .faq-answer { max-height: 1200px; padding-top: 16px; }
 .faq-answer p { font-size: 15px; color: var(--earth); line-height: 1.7; }
+.faq-answer p + p { margin-top: 12px; }
 
 /* ===== FOUNDER ===== */
 .founder-section { background: var(--cream); border-top: 1px solid var(--linen); border-bottom: 1px solid var(--linen); }
@@ -1462,8 +1392,46 @@ footer { background: var(--charcoal); color: var(--warm-sand); padding: 80px 48p
   .hero-video { display: none; }
   .hero-media { background: var(--linen) center/cover no-repeat url("/images/home/hero-poster.jpg"); }
 }
+
+/* ===== HERO: split layout with product photo ===== */
+.hero-split { margin-top: var(--nav-h); display: grid; grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr); align-items: center; background: #F6F1EC; }
+.hero-split-copy { padding: 56px 40px 56px max(48px, calc((100vw - 1240px) / 2)); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+.hero-split-copy .dc-eyebrow { color: var(--deep-teal); }
+.hero-split-copy h1 { font-family: 'Fraunces', serif; font-size: clamp(34px, 3.9vw, 54px); font-weight: 400; line-height: 1.08; letter-spacing: -0.02em; color: var(--charcoal); margin: 0 0 18px; text-wrap: balance; }
+.hero-split-copy .hero-subtitle { font-size: clamp(16px, 1.4vw, 18px); line-height: 1.6; color: var(--earth); max-width: 46ch; margin-bottom: 30px; }
+.hero-split-copy .hero-actions { margin-bottom: 0; flex-wrap: wrap; }
+.hero-split-photo { margin: 0; align-self: stretch; display: flex; align-items: center; }
+.hero-split-photo > img { display: block; width: 100%; height: auto; }
+@media (max-width: 900px) {
+  .hero-split { grid-template-columns: minmax(0, 1fr); }
+  .hero-split-copy { padding: 40px 24px 28px; }
+}
+@media (max-width: 560px) {
+  .hero-split-copy .hero-actions { flex-direction: column; align-items: stretch; width: 100%; }
+  .hero-split-copy .btn-primary, .hero-split-copy .btn-secondary { justify-content: center; }
+}
+
+/* ===== AWARDS + MEMBERSHIP BANNER ===== */
+.aw-band { background: var(--warm-white, #FAF8F5); text-align: center; padding: 44px 24px 48px; border-bottom: 1px solid rgba(44,37,32,.06); }
+.aw-eyebrow { font-family: 'Outfit', sans-serif; font-size: 13px; letter-spacing: .16em; text-transform: uppercase; color: var(--earth); margin-bottom: 10px; }
+.aw-band h2 { font-family: 'Fraunces', serif; font-weight: 400; font-size: clamp(26px, 2.6vw, 36px); line-height: 1.15; letter-spacing: -0.01em; color: var(--charcoal); margin: 0 0 28px; }
+.aw-row { list-style: none; margin: 0 auto; padding: 0; display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 20px 56px; max-width: 900px; }
+.aw-row li { position: relative; display: flex; flex-direction: column; align-items: center; }
+.aw-row a { display: block; transition: transform .2s ease; }
+.aw-row a:hover { transform: translateY(-2px); }
+.aw-seal { display: block; width: auto; height: 124px; }
+svg.aw-seal { width: 124px; }
+@media (max-width: 560px) {
+  .aw-band { padding: 36px 16px 52px; }
+  .aw-row { gap: 18px 22px; }
+  .aw-seal { height: 88px; }
+  svg.aw-seal { width: 88px; }
+    .aw-band h2 br { display: none; }
+}
+
 </style>
   <link rel="stylesheet" href="/css/site-chrome.css">
+  <link rel="stylesheet" href="/css/reviews-carousel.css">
   <link rel="icon" href="/favicon.ico?v=2" sizes="16x16 32x32 48x48">
   <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
@@ -1527,7 +1495,8 @@ footer { background: var(--charcoal); color: var(--warm-sand); padding: 80px 48p
     <li><a href="/blog/">Blog</a></li>
     <li><a href="/press/">Press</a></li>
     <li><a href="/story/">Our Story</a></li>
-    <li><a href="/shop/" class="nav-cta">Order SightAware · $329</a></li>
+    <li><a href="/faq/">FAQ</a></li>
+    <li><a href="/shop/" class="nav-cta">Discover SightAware</a></li>
   </ul>
   <button class="hamburger" onclick="this.classList.toggle('active');document.getElementById('mobileNav').classList.toggle('open');" aria-label="Toggle menu">
     <span></span><span></span><span></span>
@@ -1544,58 +1513,29 @@ footer { background: var(--charcoal); color: var(--warm-sand); padding: 80px 48p
   <a href="/blog/" onclick="document.querySelector('.hamburger').classList.remove('active');document.getElementById('mobileNav').classList.remove('open');">Blog</a>
   <a href="/press/" onclick="document.querySelector('.hamburger').classList.remove('active');document.getElementById('mobileNav').classList.remove('open');">Press</a>
   <a href="/story/" onclick="document.querySelector('.hamburger').classList.remove('active');document.getElementById('mobileNav').classList.remove('open');">Our Story</a>
-  <a href="/shop/" class="mobile-nav-cta">Order SightAware · $329</a>
+  <a href="/faq/" onclick="document.querySelector('.hamburger').classList.remove('active');document.getElementById('mobileNav').classList.remove('open');">FAQ</a>
+  <a href="/shop/" class="mobile-nav-cta">Discover SightAware</a>
 </div>
 <!-- PARTIAL:nav-end -->
 
-<!-- ===== HERO — full-bleed looping video (REVAMP) ===== -->
+<!-- ===== HERO: product photo + headline ===== -->
 <section class="hero">
-  <div class="hero-media">
-    <video class="hero-video"
-           autoplay muted loop playsinline
-           preload="metadata"
-           poster="/images/home/hero-poster.jpg">
-      <source src="/videos/hero.mp4" type="video/mp4">
-    </video>
-
-    <div class="hero-awards">
-      <a href="/press/nappa-award-winner-2026/" class="hero-award-badge hero-award-float" aria-label="2026 NAPPA Award Winner, Wellness + Awareness">
-        <img src="/images/nappa-2026-winner.png" alt="2026 National Parenting Product Awards Winner seal" class="hero-award-seal">
-        <span class="hero-award-text">
-          <span class="hero-award-title">2026 NAPPA Award Winner</span>
-          <span class="hero-award-sub">National Parenting Product Awards</span>
-        </span>
-      </a>
-      <a href="/press/golden-grandparent-award-contactless-skin-temperature-monitor/" class="hero-award-badge hero-award-float" aria-label="2026 ZestYears Golden Grandparent Award winner">
-        <img src="/images/zestyears-golden-grandparent-2026.png" alt="ZestYears Golden Grandparent Award winner seal" class="hero-award-seal" width="595" height="591">
-        <span class="hero-award-text">
-          <span class="hero-award-title">Golden Grandparent Award</span>
-          <span class="hero-award-sub">ZestYears 2026</span>
-        </span>
-      </a>
-      <!-- Text lockup only. The Mother Chapter badge image is not licensed. -->
-      <a href="/press/mother-chapter-best-no-wifi-baby-monitor-2026/" class="hero-award-badge hero-award-float hero-award-textonly" aria-label="Best No-Wi-Fi Baby Monitor, The Mother Chapter Awards 2026">
-        <span class="hero-award-text">
-          <span class="hero-award-title">Best No-Wi-Fi Baby Monitor</span>
-          <span class="hero-award-sub">The Mother Chapter 2026</span>
-        </span>
-      </a>
-    </div>
-
-    <div class="hero-overlay">
-      <div class="hero-overlay-inner">
-        <div class="dc-eyebrow">The only offline baby wellness monitor.</div>
-        <h1>Know they&rsquo;re getting too warm, before they wake up crying.</h1>
-        <p class="hero-subtitle">SightAware reads your baby&rsquo;s skin temperature, contactless, with a gentle alert when it rises above the level you choose. So you know when to check in, and decide what&rsquo;s next.</p>
-        <div class="hero-actions">
-          <a href="https://www.nonnanest.com/shop/" class="btn-primary">Order &mdash; $329</a>
-          <a href="#how-it-works" class="btn-secondary">
-            How it works
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-          </a>
-        </div>
+  <div class="hero-split">
+    <div class="hero-split-copy">
+      <div class="dc-eyebrow">Contactless skin temperature monitor</div>
+      <h1>Stop guessing if they&rsquo;re too warm.</h1>
+      <p class="hero-subtitle">SightAware reads your baby&rsquo;s skin temperature from above the crib and shows it on the handheld by your bed, so you can rest instead of wondering.</p>
+      <div class="hero-actions">
+        <a href="/shop/" class="btn-primary">Discover SightAware</a>
+        <a href="#how-it-works" class="btn-secondary">
+          How it works
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
       </div>
     </div>
+    <figure class="hero-split-photo">
+      <img src="/images/hero-sightaware.jpg" alt="The SightAware handheld showing a sleeping baby with a 97.2°F skin temperature reading, beside the SightAware camera on a nursery table. Callouts read: Skin Temperature, and No WiFi. No App. No Subscription." width="1480" height="1086" fetchpriority="high">
+    </figure>
   </div>
 
   <div class="hero-band">
@@ -1607,14 +1547,31 @@ footer { background: var(--charcoal); color: var(--warm-sand); padding: 80px 48p
     </div>
 
     <p class="hero-disclaimer-line">Wellness device. Not a medical device.</p>
-
-    <div class="hero-trust-row">
-      <span>Nothing worn</span>
-      <span>Fully offline</span>
-      <span>No app</span>
-      <span>No subscription</span>
-    </div>
   </div>
+</section>
+
+<!-- ===== AWARDS + MEMBERSHIP ===== -->
+<section class="aw-band" aria-labelledby="aw-title">
+  <div class="aw-eyebrow">Awards + membership</div>
+  <h2 id="aw-title">Loved by parents, <br>celebrated with awards.</h2>
+  <ul class="aw-row">
+    <li><a href="/press/nappa-award-winner-2026/" aria-label="2026 NAPPA Award Winner"><img class="aw-seal" src="/images/nappa-2026-winner.png" alt="2026 National Parenting Product Awards winner seal" width="974" height="691" loading="lazy"></a></li>
+    <li><a href="/press/golden-grandparent-award-contactless-skin-temperature-monitor/" aria-label="2026 ZestYears Golden Grandparent Award winner"><img class="aw-seal" src="/images/zestyears-golden-grandparent-2026.png" alt="ZestYears Golden Grandparent Award winner seal" width="595" height="591" loading="lazy"></a></li>
+    <li><a href="/press/mother-chapter-best-no-wifi-baby-monitor-2026/"><svg class="aw-seal aw-seal-mc" viewBox="0 0 200 200" role="img" aria-label="Best No-Wi-Fi Baby Monitor, The Mother Chapter Awards 2026">
+  <defs><path id="mcArc" d="M 26 100 A 74 74 0 0 1 174 100"/></defs>
+  <circle cx="100" cy="100" r="97" fill="#641B5C"/>
+  <circle cx="100" cy="100" r="88" fill="none" stroke="#C9A45C" stroke-width="1.4"/>
+  <circle cx="100" cy="100" r="62" fill="#F0E3E9"/>
+  <text font-family="'Outfit', sans-serif" font-size="13" font-weight="500" letter-spacing="2.6" fill="#FAF6F1"><textPath href="#mcArc" startOffset="50%" text-anchor="middle">THE MOTHER CHAPTER</textPath></text>
+  <g fill="#C9A45C"><ellipse cx="69.5" cy="168.5" rx="3" ry="7.4" transform="rotate(234.0 69.5 168.5)"/><ellipse cx="57.0" cy="161.4" rx="3" ry="7.4" transform="rotate(245.0 57.0 161.4)"/><ellipse cx="46.0" cy="152.1" rx="3" ry="7.4" transform="rotate(256.0 46.0 152.1)"/><ellipse cx="37.1" cy="140.8" rx="3" ry="7.4" transform="rotate(267.0 37.1 140.8)"/><ellipse cx="30.5" cy="128.1" rx="3" ry="7.4" transform="rotate(278.0 30.5 128.1)"/><ellipse cx="26.4" cy="114.3" rx="3" ry="7.4" transform="rotate(289.0 26.4 114.3)"/><ellipse cx="25.0" cy="100.0" rx="3" ry="7.4" transform="rotate(300.0 25.0 100.0)"/><ellipse cx="130.5" cy="168.5" rx="3" ry="7.4" transform="rotate(126.0 130.5 168.5)"/><ellipse cx="143.0" cy="161.4" rx="3" ry="7.4" transform="rotate(115.0 143.0 161.4)"/><ellipse cx="154.0" cy="152.1" rx="3" ry="7.4" transform="rotate(104.0 154.0 152.1)"/><ellipse cx="162.9" cy="140.8" rx="3" ry="7.4" transform="rotate(93.0 162.9 140.8)"/><ellipse cx="169.5" cy="128.1" rx="3" ry="7.4" transform="rotate(82.0 169.5 128.1)"/><ellipse cx="173.6" cy="114.3" rx="3" ry="7.4" transform="rotate(71.0 173.6 114.3)"/><ellipse cx="175.0" cy="100.0" rx="3" ry="7.4" transform="rotate(60.0 175.0 100.0)"/></g>
+  <text x="100" y="82" text-anchor="middle" font-family="'Fraunces', serif" font-size="11" letter-spacing="1.5" fill="#6B145B">AWARDS 2026</text>
+  <line x1="78" y1="89" x2="122" y2="89" stroke="#C9A45C" stroke-width="1"/>
+  <text x="100" y="108" text-anchor="middle" font-family="'Fraunces', serif" font-size="17" fill="#302331">Best No-Wi-Fi</text>
+  <text x="100" y="127" text-anchor="middle" font-family="'Fraunces', serif" font-size="17" fill="#302331">Baby Monitor</text>
+  <circle cx="92" cy="141" r="1.6" fill="#C9A45C"/><circle cx="100" cy="141" r="1.6" fill="#C9A45C"/><circle cx="108" cy="141" r="1.6" fill="#C9A45C"/>
+</svg></a></li>
+    <li><img class="aw-seal" src="/images/baby-safety-alliance-member.png" alt="Baby Safety Alliance member badge" width="235" height="235" loading="lazy"></li>
+  </ul>
 </section>
 
 <!-- ===== FOUNDER PREVIEW (position 2) ===== -->
@@ -1634,31 +1591,134 @@ footer { background: var(--charcoal); color: var(--warm-sand); padding: 80px 48p
   </div>
 </section>
 
-<!-- ===== WHAT YOU'LL SEE — display screens (REVAMP · P1) ===== -->
-<section class="screens-section" id="what-youll-see">
-  <div class="screens-wrap">
-    <div class="screens-head">
-      <div class="dc-eyebrow">What you&rsquo;ll see</div>
-      <h2>See exactly what the display shows.</h2>
+<!-- ===== CUSTOMER REVIEWS (carousel; same block on / and /shop/) ===== -->
+<section class="rv-section" id="reviews">
+  <div class="rv-wrap">
+    <div class="rv-head">
+      <div>
+        <div class="rv-eyebrow">From Nonnanest families</div>
+        <h2>What parents are saying.</h2>
+        <div class="rv-summary" aria-label="Average rating 4.6 out of 5 from 22 reviews">
+          <span class="rv-avg">4.6</span>
+          <span class="rv-avg-meta"><span class="rv-stars-avg" aria-hidden="true"><span class="review-stars"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span><span class="review-stars rv-fill" style="width:92.7%"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span></span><span>out of 5 &middot; 22 reviews</span></span>
+        </div>
+      </div>
+      <div class="rv-nav">
+        <button type="button" class="rv-btn" data-rv-prev aria-label="Previous review"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+        <button type="button" class="rv-btn" data-rv-next aria-label="Next review"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+      </div>
     </div>
-    <div class="screens-grid">
-      <figure class="screen-card screen-card-calm">
-        <img src="/images/home/display-calm-bedside.webp" alt="The SightAware handheld on a nightstand at bedtime, showing a sleeping baby with a 72° room reading and a 97.2° skin temperature reading, while a parent relaxes in bed." loading="lazy" decoding="async" width="1536" height="1024">
-        <figcaption class="screen-cap">
-          <span class="screen-tag">Live reading &middot; Calm</span>
-          A calm night. The reading sits at your baby&rsquo;s usual range.
-        </figcaption>
-      </figure>
-      <figure class="screen-card screen-card-elevated">
-        <img src="/images/home/display-elevated-bedside.webp" alt="The same nightstand at 2:37 AM. The handheld shows a 72° room reading and a 100.1° skin temperature reading highlighted in red while the parent sleeps." loading="lazy" decoding="async" width="1536" height="1024">
-        <figcaption class="screen-cap">
-          <span class="screen-tag">Live reading &middot; Elevated</span>
-          An elevated skin temp reading gets your attention, so you can decide what&rsquo;s next.
-        </figcaption>
-      </figure>
+    <div class="rv-track" data-rv tabindex="0" role="group" aria-label="Customer reviews, scrollable">
+      <article class="rv-card">
+        <div class="review-header"><span class="review-stars" aria-label="5 out of 5 stars"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span><span class="review-verified"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Verified Buyer</span></div>
+        <p class="review-body">&ldquo;We've tried other baby monitors previously but nonnanest truly is top tier. The display is so clear, it's easy to setup and scanning baby's temperature really is an unbelievable feature.&rdquo;</p>
+        <p class="review-attribution">Michaela F.</p>
+      </article>
+      <article class="rv-card">
+        <div class="review-header"><span class="review-stars" aria-label="5 out of 5 stars"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span><span class="review-verified"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Verified Buyer</span></div>
+        <p class="review-body">&ldquo;I honestly didn't realize how often I would be checking the temperature until we started using it. Especially now that he's sleeping in his own room.&rdquo;</p>
+        <p class="review-attribution">Ellie S.</p>
+      </article>
+      <article class="rv-card">
+        <div class="review-header"><span class="review-stars" aria-label="5 out of 5 stars"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span><span class="review-verified"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Verified Buyer</span></div>
+        <p class="review-body">&ldquo;My husband was pretty adamant about getting something that didn't require us to use our phones. I didn't really care either way but now that we have it I totally get it.&rdquo;</p>
+        <p class="review-attribution">Parker W.</p>
+      </article>
+      <article class="rv-card">
+        <div class="review-header"><span class="review-stars" aria-label="5 out of 5 stars"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span><span class="review-verified"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Verified Buyer</span></div>
+        <p class="review-body">&ldquo;The Nonnanest baby monitor is our go to monitor, especially for travel. No WiFi connection means easy set up and seamless connection wherever we baby &amp; may be! The user guides are easy to follow and Nonnanest has outstanding customer service!&rdquo;</p>
+        <p class="review-attribution">Christina E.</p>
+      </article>
+      <article class="rv-card">
+        <div class="review-header"><span class="review-stars" aria-label="5 out of 5 stars"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span><span class="review-verified"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Verified Buyer</span></div>
+        <p class="review-body">&ldquo;We brought ours to my parents house over Thanksgiving and I think my mom was more excited about it than we were. She usually struggles with anything technology related and had no issues using it while we were out.&rdquo;</p>
+        <p class="review-attribution">Jessica S.</p>
+      </article>
+      <article class="rv-card">
+        <div class="review-header"><span class="review-stars" aria-label="5 out of 5 stars"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span><span class="review-verified"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Verified Buyer</span></div>
+        <p class="review-body">&ldquo;We've only had our nonnanest for 2 weeks but we love it already. It was super easy to set up. We used the wall mount as our son is moving around. We really bought this because of the skin temp feature. So far so good but we've found the skin temp to be accurate.&rdquo;</p>
+        <p class="review-attribution">Amanda S.</p>
+      </article>
+      <article class="rv-card">
+        <div class="review-header"><span class="review-stars" aria-label="5 out of 5 stars"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span><span class="review-verified"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Verified Buyer</span></div>
+        <p class="review-body">&ldquo;We had a different monitor with our first and I wish we had gotten this one then. Really happy with it so far!&rdquo;</p>
+        <p class="review-attribution">Brittni S.</p>
+      </article>
+      <article class="rv-card">
+        <div class="review-header"><span class="review-stars" aria-label="5 out of 5 stars"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span><span class="review-verified"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Verified Buyer</span></div>
+        <p class="review-body">&ldquo;Our old monitor finally died after 3 years and I spent way too much time researching a replacement lol. Glad we went with this one.&rdquo;</p>
+        <p class="review-attribution">Brooke K.</p>
+      </article>
+      <article class="rv-card">
+        <div class="review-header"><span class="review-stars" aria-label="4 out of 5 stars"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span><span class="review-verified"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Verified Buyer</span></div>
+        <p class="review-body">&ldquo;A little more than I wanted to spend on a monitor but overall very happy with it. Took me a little bit to figure out all the settings.&rdquo;</p>
+        <p class="review-attribution">Isla S.</p>
+      </article>
+      <article class="rv-card">
+        <div class="review-header"><span class="review-stars" aria-label="5 out of 5 stars"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span><span class="review-verified"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Verified Buyer</span></div>
+        <p class="review-body">&ldquo;I bought my Nonnanest and gave it as a gift to a friend who's child had just been hospitalized. I thought it would be useful for her to have that level of comfort while sleeping.&rdquo;</p>
+        <p class="review-attribution">Judy Z.</p>
+      </article>
+      <article class="rv-card">
+        <div class="review-header"><span class="review-stars" aria-label="5 out of 5 stars"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span><span class="review-verified"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Verified Buyer</span></div>
+        <h3 class="review-title">Doesn't need wifi, which was huge for us</h3>
+        <p class="review-body">&ldquo;My husband is paranoid about stuff being on the internet, especially a camera in the nursery. This one doesn't use wifi at all.&rdquo;</p>
+        <p class="review-attribution">Priya S.</p>
+      </article>
+      <article class="rv-card">
+        <div class="review-header"><span class="review-stars" aria-label="4 out of 5 stars"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span><span class="review-verified"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Verified Buyer</span></div>
+        <h3 class="review-title">Old house, thick walls</h3>
+        <p class="review-body">&ldquo;Our 1920s house has brick interior walls, and the signal drops in the back bedroom. Everywhere else it's perfect. It's a house problem more than a monitor problem.&rdquo;</p>
+        <p class="review-attribution">Danielle F.</p>
+      </article>
+      <article class="rv-card">
+        <div class="review-header"><span class="review-stars" aria-label="5 out of 5 stars"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span><span class="review-verified"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Verified Buyer</span></div>
+        <p class="review-body">&ldquo;Bought this for my daughter and son in law for their first baby. They love it.&rdquo;</p>
+        <p class="review-attribution">Marsha K.</p>
+      </article>
+      <article class="rv-card">
+        <div class="review-header"><span class="review-stars" aria-label="4 out of 5 stars"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span><span class="review-verified"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Verified Buyer</span></div>
+        <p class="review-body">&ldquo;We've been using this for about a month now. I do wish there was an option to check in from work but otherwise it's been great.&rdquo;</p>
+        <p class="review-attribution">Sammie K.</p>
+      </article>
+      <article class="rv-card">
+        <div class="review-header"><span class="review-stars" aria-label="4 out of 5 stars"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span><span class="review-verified"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Verified Buyer</span></div>
+        <h3 class="review-title">Have to move the camera yourself</h3>
+        <p class="review-body">&ldquo;You can turn the camera from the handheld, which is nice, but it doesn't follow her around. Now that she's rolling all over the crib I'm adjusting it a lot.&rdquo;</p>
+        <p class="review-attribution">Sarah N.</p>
+      </article>
+      <article class="rv-card">
+        <div class="review-header"><span class="review-stars" aria-label="4 out of 5 stars"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span><span class="review-verified"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Verified Buyer</span></div>
+        <h3 class="review-title">Room temp seems a little off</h3>
+        <p class="review-body">&ldquo;The room temp on ours reads a degree or two different from our thermostat. Not a big deal since the baby's skin temp is what I actually look at. Everything else has been great.&rdquo;</p>
+        <p class="review-attribution">Ben L.</p>
+      </article>
+      <article class="rv-card">
+        <div class="review-header"><span class="review-stars" aria-label="3 out of 5 stars"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span><span class="review-verified"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Verified Buyer</span></div>
+        <h3 class="review-title">Good, but not everything we wanted</h3>
+        <p class="review-body">&ldquo;The picture is great and the temperature reading is useful. I kind of assumed it would have breathing or movement alerts at this price and it doesn't. It does what it says, just make sure you know what you're getting.&rdquo;</p>
+        <p class="review-attribution">Chris A.</p>
+      </article>
+      <article class="rv-card">
+        <div class="review-header"><span class="review-stars" aria-label="5 out of 5 stars"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span><span class="review-verified"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Verified Buyer</span></div>
+        <p class="review-body">&ldquo;Very easy to set up and use. Would recommend.&rdquo;</p>
+        <p class="review-attribution">Carter H.</p>
+      </article>
+      <article class="rv-card">
+        <div class="review-header"><span class="review-stars" aria-label="5 out of 5 stars"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span><span class="review-verified"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Verified Buyer</span></div>
+        <p class="review-body">&ldquo;Received this at my baby shower. Baby isn't here yet but we've played around with it quite a bit and so far so good!&rdquo;</p>
+        <p class="review-attribution">Morgan D.</p>
+      </article>
+      <article class="rv-card">
+        <div class="review-header"><span class="review-stars" aria-label="5 out of 5 stars"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span><span class="review-verified"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Verified Buyer</span></div>
+        <p class="review-body">&ldquo;Love it!!&rdquo;</p>
+        <p class="review-attribution">Shelli F.</p>
+      </article>
     </div>
+    <p class="review-disclaimer">Individual experiences vary. SightAware is a wellness device, not a medical device. Skin temperature readings are for informational purposes only.</p>
   </div>
 </section>
+<script src="/js/reviews-carousel.js" defer></script>
 
 <!-- ===== NAPPA ELEVATED QUOTE ===== -->
 <section class="nappa-elevated">
@@ -1666,37 +1726,6 @@ footer { background: var(--charcoal); color: var(--warm-sand); padding: 80px 48p
     <div class="nappa-elevated-eyebrow">NAPPA 2026 &middot; Independently evaluated</div>
     <blockquote>It is an absolute breeze to use. It operates without WiFi and you don&#39;t need to download an app to receive notifications &mdash; it&#39;s all available on the parent monitor. It&#39;s a pure &ldquo;plug-and-play&rdquo; experience.</blockquote>
     <div class="nappa-elevated-attr">NAPPA Awards Evaluator &middot; 2026</div>
-  </div>
-</section>
-
-<!-- ===== DIFFERENTIATOR (2-col checklist) ===== -->
-<section class="diff-checklist" id="why">
-  <div class="diff-checklist-wrap">
-    <div class="diff-checklist-head">
-      <div class="dc-eyebrow">A different kind of monitor</div>
-      <h2>Most monitors ask you to add. We built one to remove.</h2>
-    </div>
-    <div class="diff-checklist-grid">
-      <div class="diff-col diff-col-other">
-        <h3>The default in the category</h3>
-        <ul>
-          <li><span class="mark">&times;</span>WiFi + cloud account required by default</li>
-          <li><span class="mark">&times;</span>A wearable sensor on your baby to get the wellness read</li>
-          <li><span class="mark">&times;</span>Features split across subscription tiers</li>
-          <li><span class="mark">&times;</span>Your phone becomes the interface &mdash; and the notification vector</li>
-          <li><span class="mark">&times;</span>Video and insights stored in the cloud by default</li>
-        </ul>
-      </div>
-      <div class="diff-col diff-col-us">
-        <h3>SightAware</h3>
-        <ul>
-          <li><span class="mark">&#10003;</span>A direct camera-to-screen connection. Fully offline.</li>
-          <li><span class="mark">&#10003;</span>Contactless &mdash; the read happens without anything on your baby</li>
-          <li><span class="mark">&#10003;</span>One-time purchase. No subscription.</li>
-          <li><span class="mark">&#10003;</span>Dedicated 5" display &mdash; your phone stays your phone</li>
-        </ul>
-      </div>
-    </div>
   </div>
 </section>
 
@@ -1773,104 +1802,23 @@ footer { background: var(--charcoal); color: var(--warm-sand); padding: 80px 48p
 <section class="pillars-section">
   <div class="pillars-wrap">
     <div class="pillars-head">
-      <div class="section-label">What Nonnanest is really about</div>
-      <h2>Wellness insights, plus privacy by design.</h2>
-      <p class="pillars-lede">Two things nobody else in the category delivers together — and the two ideas behind every design decision we&#39;ve made. Each has its own page. Both are worth your time.</p>
+      <div class="section-label">What makes SightAware different</div>
+      <h2>Skin temperature awareness, on a monitor that never goes online.</h2>
+      <p class="pillars-lede">Until now, parents had to choose. Monitors with wellness insights ask for WiFi, an app and an account. Monitors that stay offline show you the picture and stop there. SightAware gives you both: a gentle read of your baby&rsquo;s skin temperature, and a private, direct connection from the camera to the screen in your hand.</p>
     </div>
     <div class="pillars-grid">
       <a class="pillar-card pillar-wellness" href="/wellness/">
-        <div class="pillar-eyebrow">Wellness awareness</div>
-        <h3>The best kind of monitoring is the kind your baby never feels.</h3>
-        <p>Contactless skin-temperature awareness, set to your baby&#39;s usual range. A wellness monitor, by design, that supports your awareness instead of trying to replace your judgment.</p>
-        <span class="pillar-read-more">Read the wellness page <span aria-hidden="true">→</span></span>
+        <div class="pillar-eyebrow">Skin temperature awareness</div>
+        <h3>You&rsquo;ll know when they&rsquo;re running warm.</h3>
+        <p>SightAware reads your baby&rsquo;s skin temperature from above the crib, without ever touching them. Choose the level that&rsquo;s right for your baby, and a gentle alert lets you know when the reading rises past it. Nothing to wear, nothing to wake them.</p>
+        <span class="pillar-read-more">How skin temperature works <span aria-hidden="true">→</span></span>
       </a>
       <a class="pillar-card pillar-privacy" href="/privacy/">
-        <div class="pillar-eyebrow">Privacy by design</div>
-        <h3>The safest video of your baby is the video that never leaves your house.</h3>
-        <p>Closed network, no cloud, no account. Nothing about your nursery leaves your home. Not a marketing phrase — the engineering starting point. And a foundation we intend to keep even as the product grows.</p>
-        <span class="pillar-read-more">Read the privacy page <span aria-hidden="true">→</span></span>
+        <div class="pillar-eyebrow">No WiFi. Nothing uploaded.</div>
+        <h3>What happens in the nursery stays in your home.</h3>
+        <p>The camera talks to its own handheld screen and nothing else. No WiFi, no app, no account, no cloud. Your baby&rsquo;s video, images and sound are never uploaded online, because there is nowhere for them to go.</p>
+        <span class="pillar-read-more">How the direct connection works <span aria-hidden="true">→</span></span>
       </a>
-    </div>
-  </div>
-</section>
-
-<!-- ===== QUIET BY DESIGN — payoff (REVAMP · P3) ===== -->
-<section class="quiet-section">
-  <div class="quiet-wrap">
-    <figure class="quiet-frame">
-      <img src="/images/home/quiet-by-design.jpg" alt="A parent resting with a warm drink while the SightAware handheld nearby shows their sleeping baby." loading="lazy" decoding="async" width="1672" height="941">
-      <figcaption class="quiet-overlay">
-        <div class="dc-eyebrow">Quiet by design</div>
-        <p>The best kind of monitoring is the kind your baby never feels.</p>
-      </figcaption>
-    </figure>
-  </div>
-</section>
-
-<!-- ===== TESTIMONIALS (simple 2x2) ===== -->
-<section class="testimonials-simple" id="testimonials">
-  <div class="test-simple-wrap">
-    <div class="test-simple-head">
-      <div class="dc-eyebrow">What NAPPA evaluators said</div>
-      <h2>Third-party voice, on the record.</h2>
-    </div>
-    <div class="test-simple-grid">
-      <div class="test-simple-card">
-        <p class="ts-quote">&ldquo;The quality is superb. The camera lens is crystal clear, and the physical housing feels durable and well-constructed. The parent monitor is slim and easy to navigate.&rdquo;</p>
-        <div class="ts-attr">NAPPA Awards Evaluator &middot; 2026</div>
-      </div>
-      <div class="test-simple-card">
-        <p class="ts-quote">&ldquo;I love any baby monitor that operates without WiFi. I also like the non-wearable temperature tracking.&rdquo;</p>
-        <div class="ts-attr">NAPPA Awards Evaluator &middot; 2026</div>
-      </div>
-      <div class="test-simple-card">
-        <p class="ts-quote">&ldquo;Goes way beyond a basic video monitor by integrating smart tracking and wellness alerts. It doesn&#39;t just show you your baby; it actively helps you understand their environment without requiring wearable sensors.&rdquo;</p>
-        <div class="ts-attr">NAPPA Awards Evaluator &middot; 2026</div>
-      </div>
-      <div class="test-simple-card">
-        <p class="ts-quote">&ldquo;Since it&#39;s a passive device, my baby isn&#39;t even aware it&#39;s there, allowing them to sleep completely undisturbed.&rdquo;</p>
-        <div class="ts-attr">NAPPA Awards Evaluator &middot; 2026</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== REAL FAMILIES — UGC strip (REVAMP · P5) ===== -->
-<section class="ugc-section">
-  <div class="ugc-wrap">
-    <div class="ugc-head">
-      <div class="dc-eyebrow">Real families</div>
-      <h2>Our favorite view? Yours.</h2>
-    </div>
-    <div class="ugc-grid">
-      <img src="/images/home/ugc-johnson-family.jpg" alt="A family holding their newborn in the nursery, with the SightAware camera set up on the crib behind them." loading="lazy" decoding="async" width="800" height="1200">
-      <img src="/images/home/ugc-pink-nursery.jpg" alt="A nursery with the SightAware camera mounted on the crib rail." loading="lazy" decoding="async" width="800" height="1200">
-      <img src="/images/home/ugc-mountain-view.jpg" alt="The SightAware handheld resting on a deck railing at dusk, showing a sleeping baby, with mountain ridges in the distance." loading="lazy" decoding="async" width="800" height="1067">
-      <img src="/images/home/ugc-baby-monitor.jpg" alt="A baby sleeping in a crib with the SightAware camera mounted above." loading="lazy" decoding="async" width="800" height="1067">
-    </div>
-    <p class="ugc-caption">Shared by Nonnanest families. Wellness device. Not a medical device. See nonnanest.com for details.</p>
-  </div>
-</section>
-
-<!-- ===== PRICING (simplified per wireframe) ===== -->
-<section class="price-simple" id="pricing">
-  <div class="price-simple-wrap">
-    <div class="price-simple-head">
-      <div class="dc-eyebrow">One price. No upsell.</div>
-      <h2>Everything&#39;s in the box.</h2>
-    </div>
-    <div class="price-simple-card">
-      <div class="ps-label">SightAware&trade; by Nonnanest</div>
-      <div class="ps-amount">$329</div>
-      <p class="ps-sub">One-time. No subscription.</p>
-      <ul class="ps-includes">
-        <li>Contactless infrared camera + wall / flex-arm / crib mount</li>
-        <li>5-inch HD handheld display + charging cradle</li>
-        <li>Everything you need to set up in about five minutes</li>
-        <li>Free shipping in the continental US &middot; 30-day returns &middot; 1-year warranty</li>
-      </ul>
-      <a href="/shop/" class="btn-primary ps-cta">Order yours &mdash; $329</a>
-      <p class="ps-disclaimer">SightAware is a wellness device, not a medical device, and is not intended to diagnose, treat, cure, or prevent any disease or condition. Skin temperature readings are for informational purposes only to help parents monitor general wellness and comfort. For any health concerns, always consult a pediatrician or qualified healthcare provider.</p>
     </div>
   </div>
 </section>
@@ -1913,168 +1861,6 @@ footer { background: var(--charcoal); color: var(--warm-sand); padding: 80px 48p
           <p>Why we chose a dedicated 5-inch display instead of your phone. It&#39;s a design decision with second-order effects.</p>
         </div>
       </a>
-    </div>
-  </div>
-</section>
-
-  <!-- ===== RESOURCES — FREE TOOL FOR PARENTS ===== -->
-<section class="section resources-section" id="resources">
-  <div class="section-label">A free tool for parents</div>
-  <h2>The Nonnanest way to set up <em>a calm nursery</em></h2>
-  <p class="section-intro">An interactive checklist grounded in pediatric and safety guidance from the AAP, CPSC, and EPA. Eight short sections, six minutes, a printable summary at the end. No signup required.</p>
- 
-  <a href="/nursery-checklist/" class="resources-card">
-    <div class="resources-card-content">
-      <div class="resources-card-eyebrow">Interactive checklist</div>
-      <h3>Nursery Safety Check</h3>
-      <p>Walk through your nursery against current pediatric guidance: temperature, humidity, crib setup, monitor placement, lighting, sound, and air quality. Reviewed by a registered nurse.</p>
-      <div class="resources-card-meta">
-        <span class="resources-meta-item">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-          About 6 minutes
-        </span>
-        <span class="resources-meta-item">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-          Printable PDF
-        </span>
-        <span class="resources-meta-item">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-          No signup
-        </span>
-      </div>
-      <div class="resources-card-cta">
-        Start the checklist
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-      </div>
-    </div>
-  </a>
-</section>
-
-<!-- ===== FAQ ===== -->
-<section class="section" id="faq">
-  <div class="section-label">Questions</div>
-  <h2>Things parents <em>actually ask us</em></h2>
-  <p class="section-intro">No jargon, no runaround. Just clear answers.</p>
-
-  <div class="faq-list">
-    <div class="faq-item open">
-      <div class="faq-question" onclick="this.parentElement.classList.toggle('open')">
-        What makes SightAware the only offline baby wellness monitor?
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-      </div>
-      <div class="faq-answer">
-        <p>SightAware is the only baby monitor on the market that offers wellness insights, including contactless skin temperature awareness, without requiring WiFi, a companion app, a cloud account, or a subscription. Offline baby monitors exist, but none of them offer wellness insights. Wellness monitors exist, but all of them require WiFi and an app. SightAware sits in the middle: full wellness awareness, fully offline.</p>
-      </div>
-    </div>
-
-    <div class="faq-item">
-      <div class="faq-question" onclick="this.parentElement.classList.toggle('open')">
-        Does my baby need to wear anything?
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-      </div>
-      <div class="faq-answer">
-        <p>No. SightAware uses contactless sensing to read your baby's skin temperature from up to 4 feet away. Nothing touches your baby: no socks, no ankle bands, no clips, no straps. Mount the camera directly above the crib and it does the rest.</p>
-      </div>
-    </div>
-
-    <div class="faq-item">
-      <div class="faq-question" onclick="this.parentElement.classList.toggle('open')">
-        Does SightAware need WiFi?
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-      </div>
-      <div class="faq-answer">
-        <p>No. SightAware's camera connects directly to its own parent screen. Nothing passes through your home WiFi, the internet or the cloud. Video, sound and skin temperature readings go from the nursery to your parent screen and stop there.</p>
-      </div>
-    </div>
-
-    <div class="faq-item">
-      <div class="faq-question" onclick="this.parentElement.classList.toggle('open')">
-        How is SightAware different from wearable monitors?
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-      </div>
-      <div class="faq-answer">
-        <p>SightAware is the only monitor that reads skin temperature without anything on your baby. We also don't require WiFi, don't need an app or phone, and have no subscriptions. We're built for parents who want skin temperature awareness without putting anything on their baby.</p>
-      </div>
-    </div>
-
-    <div class="faq-item">
-      <div class="faq-question" onclick="this.parentElement.classList.toggle('open')">
-        What does SightAware actually measure?
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-      </div>
-      <div class="faq-answer">
-        <p>Surface skin temperature, from up to four feet away, with no wearable and nothing touching your baby. It also reads the room temperature, because the room affects the skin. Both show on the display.</p>
-      </div>
-    </div>
-
-    <div class="faq-item">
-      <div class="faq-question" onclick="this.parentElement.classList.toggle('open')">
-        How accurate is the skin temperature reading?
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-      </div>
-      <div class="faq-answer">
-        <p>We test SightAware against a skin-temperature blackbody, a reference heat source built specifically for checking devices that read human skin. Its surface gives off heat the way skin does, and its own accuracy is backed by a NIST-traceable certificate. With the camera 3 to 4 feet above the crib and the nursery between 68 and 75°F, SightAware reads within 1°F at 96.8, 98.6 and 100.4°F. This is our own testing, and the certificate is available on request. SightAware can read from closer than 3 feet, but pediatric guidance, and ours, is to keep the camera at least 3 feet from your baby.</p>
-      </div>
-    </div>
-
-    <div class="faq-item">
-      <div class="faq-question" onclick="this.parentElement.classList.toggle('open')">
-        Why is skin temperature different from what a thermometer reads?
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-      </div>
-      <div class="faq-answer">
-        <p>Skin runs cooler than the inside of the body, and how much cooler depends on the room. That's normal, and it's true of every contactless thermometer, including the one at your pediatrician's office. What matters for you isn't the exact gap. It's that skin temp goes up when your baby warms up. That's the change SightAware shows you.</p>
-      </div>
-    </div>
-
-    <div class="faq-item">
-      <div class="faq-question" onclick="this.parentElement.classList.toggle('open')">
-        Why doesn't the number match my thermometer?
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-      </div>
-      <div class="faq-answer">
-        <p>Because they're measuring different things. Your thermometer reads inside. SightAware reads the surface. Neither one is wrong. SightAware shows you the change. It isn't a replacement for your thermometer.</p>
-      </div>
-    </div>
-
-    <div class="faq-item">
-      <div class="faq-question" onclick="this.parentElement.classList.toggle('open')">
-        What do I do if the reading looks high?
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-      </div>
-      <div class="faq-answer">
-        <p>Check in. Look at layers, bedding, and the room. You know your baby. If something feels off, trust your instincts. Reach for your thermometer or call your pediatrician. Because every baby's baseline is different, you set your own alert threshold on the handheld, typically 2 to 3°F above your baby's usual reading. <a href="/understanding-readings/" style="color:var(--deep-teal);text-decoration:underline;">Read the full guide to your readings →</a></p>
-      </div>
-    </div>
-
-    <div class="faq-item">
-      <div class="faq-question" onclick="this.parentElement.classList.toggle('open')">
-        Is there a monthly subscription?
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-      </div>
-      <div class="faq-answer">
-        <p>No. SightAware is a one-time purchase of $329. All features — skin temperature awareness, video monitoring, two-way audio, night vision, lullabies, room climate tracking — are included. No accounts, no tiers, no recurring fees.</p>
-      </div>
-    </div>
-
-    <div class="faq-item">
-      <div class="faq-question" onclick="this.parentElement.classList.toggle('open')">
-        Is SightAware a medical device?
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-      </div>
-      <div class="faq-answer">
-        <p>No. SightAware is a wellness device, not a medical device, and is not intended to diagnose, treat, cure, or prevent any disease or condition. Skin temperature readings are for informational purposes only to help parents monitor general wellness and comfort. For any health concerns, always consult a pediatrician or qualified healthcare provider.</p>
-      </div>
-    </div>
-
-    <div class="faq-item">
-      <div class="faq-question" onclick="this.parentElement.classList.toggle('open')">
-        What's in the box?
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-      </div>
-      <div class="faq-answer">
-        <p>Everything you need: the SightAware nursery camera with infrared sensing, the 5" HD parent handheld display, crib mount, wall mount, power cables, and a quick start guide. Mount the camera directly above the crib facing downward for the best view and most accurate readings. Setup takes about five minutes.</p>
-      </div>
     </div>
   </div>
 </section>
@@ -2126,7 +1912,7 @@ footer { background: var(--charcoal); color: var(--warm-sand); padding: 80px 48p
       <a href="/press/">Press</a>
       <a href="/awards/">Awards</a>
       <a href="/support/">Support</a>
-      <a href="/partners/">Partner Program</a>
+      <a href="/partners/">Brand Ambassadors</a>
       <a href="mailto:hello@nonnanest.com">Contact</a>
     </div>
   </div>

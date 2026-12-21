@@ -41,7 +41,7 @@ REPO = Path(__file__).resolve().parent.parent
 
 # Pages carrying a visible FAQ whose schema should be generated from it.
 FAQ_PAGES = [
-    "index.html",
+    "faq/index.html",
     "shop/index.html",
     "blog/baby-room-temperature/index.html",
     "press/mother-chapter-best-no-wifi-baby-monitor-2026/index.html",

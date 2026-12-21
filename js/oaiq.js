@@ -158,7 +158,7 @@
       var settled = false;
       var timer = w.setTimeout(function () {
         if (!settled) { settled = true; resolve(""); }
-      }, timeoutMs || 700);
+      }, timeoutMs || 300);
       try {
         w.gtag("get", GA_MEASUREMENT_ID, field, function (value) {
           if (settled) { return; }
@@ -197,6 +197,75 @@
         return { key: key, value: trim(values[key], 255) };
       });
     });
+  }
+
+  /* ---------------- GA4 cross-domain linker ------------------------ */
+  // The Buy Button redirects to Shopify's checkout in script, so there is no
+  // link click for gtag's auto-linker to decorate. gtag no longer exposes a
+  // public linker API (google_tag_data.glBridge is gone), so let gtag decorate
+  // a throwaway link: its auto-linker listens for mousedown on <a> elements
+  // whose host matches the cross-domain list in GA4 admin, and appends _gl
+  // with its own cookie encoding and fingerprint hash. Synchronous, and
+  // fails open: any problem returns the URL unchanged.
+  var LINKER_PROBE_URL = "https://cdu13a-bk.myshopify.com/";
+
+  function gtagDecorate(url) {
+    var a = d.createElement("a");
+    a.href = url;
+    a.style.display = "none";
+    a.setAttribute("aria-hidden", "true");
+    (d.body || d.documentElement).appendChild(a);
+    try {
+      a.dispatchEvent(new MouseEvent("mousedown", { bubbles: true, cancelable: true }));
+      return a.href;
+    } finally {
+      a.parentNode.removeChild(a);
+    }
+  }
+
+  function linkerUrl(url) {
+    try {
+      if (!url || typeof w.gtag !== "function") { return url; }
+      if (!cookie("_ga")) { return url; }
+      var target = new URL(url, w.location.href);
+      if (target.searchParams.get("_gl")) { return url; }
+      // Only our own checkout hosts ever get _gl, so the visitor's GA/Ads IDs
+      // never go to anyone else. (GA4 admin's own domain rule is a loose
+      // "contains nonnanest.com", which would also match lookalike hosts.)
+      if (!isLinkerHost(target.hostname)) { return url; }
+
+      // Normal path: gtag decorated the checkout URL itself. Use its result
+      // as-is so the existing query string is never re-encoded.
+      var decorated = gtagDecorate(target.href);
+      if (new URL(decorated).searchParams.get("_gl")) { return decorated; }
+
+      // Backup path: host is ours but not in GA4's cross-domain list (e.g.
+      // shop.app). Borrow the _gl gtag builds for a host that is; _gl is not
+      // bound to a domain.
+      var gl = new URL(gtagDecorate(LINKER_PROBE_URL)).searchParams.get("_gl");
+      if (!gl) { return url; }
+      return appendParam(url, "_gl", gl);
+    } catch (e) {
+      return url;
+    }
+  }
+
+  var LINKER_HOSTS = ["nonnanest.com", "nonnanest.myshopify.com", "cdu13a-bk.myshopify.com", "shop.app"];
+
+  function isLinkerHost(hostname) {
+    var host = String(hostname || "").toLowerCase();
+    return LINKER_HOSTS.some(function (h) {
+      return host === h || host.slice(-(h.length + 1)) === "." + h;
+    });
+  }
+
+  // Append one query parameter without re-serializing the rest of the URL.
+  function appendParam(url, key, value) {
+    var hashAt = url.indexOf("#");
+    var base = hashAt === -1 ? url : url.slice(0, hashAt);
+    var hash = hashAt === -1 ? "" : url.slice(hashAt);
+    var sep = base.indexOf("?") === -1 ? "?" : (/[?&]$/.test(base) ? "" : "&");
+    return base + sep + encodeURIComponent(key) + "=" + encodeURIComponent(value) + hash;
   }
 
   /* ---------------- Standard ecommerce events ---------------------- */
@@ -280,7 +349,8 @@
     pageViewed: pageViewed,
     viewItem: viewItem,
     beginCheckout: beginCheckout,
-    checkoutAttributes: checkoutAttributes
+    checkoutAttributes: checkoutAttributes,
+    linkerUrl: linkerUrl
   };
 
 })(window, document);
