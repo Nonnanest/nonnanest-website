@@ -276,6 +276,8 @@ button.gallery-thumb { font: inherit; position: relative; }
 .bundle-together cite { font-size: 12px; font-style: normal; color: var(--bark); }
 .bundle-together cite::before { content: "\2014\00a0"; }
 .bundle-together .bundle-fine { margin: 0; font-size: 11px; color: var(--bark); }
+.bundle-order-btn { display: block; padding: 16px; border-radius: 12px; background: var(--deep-teal); color: var(--warm-white); font: 500 16px 'Outfit', sans-serif; text-align: center; text-decoration: none; }
+.bundle-order-btn:hover, .bundle-order-btn:focus-visible { background: #559092; color: var(--warm-white); }
 .bundle-placeholder-btn { display: block; width: 100%; padding: 16px; border: 0; border-radius: 12px; background: var(--deep-teal); color: var(--warm-white); font: 500 16px 'Outfit', sans-serif; cursor: not-allowed; }
 .bundle-preview-note { margin: 6px 0 0; font-size: 12px; color: var(--alert-red); text-align: center; }
 @media (max-width: 600px) {
@@ -1515,7 +1517,7 @@ function closeMobileNav() {
    * -------------------------------------------------------------------- */
   var lastCheckoutStartedAt = 0;
 
-  // `product` is optional: the bundle's Buy Button passes NN_BUNDLE.
+  // `product` is optional: the bundle's order button passes NN_BUNDLE.
   w.nnCheckoutStarted = function (component, product) {
     var now = Date.now();
     if (now - lastCheckoutStartedAt < 2000) { return; }
@@ -1562,21 +1564,20 @@ function closeMobileNav() {
      the Sleep Plan PDF, which Klaviyo emails after purchase ("NN Bundle:
      Newborn Sleep Plan delivery" flow, triggered by the swaddle's product ID).
 
-     To launch:
-       1. Shopify: set the bundle product Active and publish it to the
-          Buy Button channel only.
-       2. Klaviyo: set the delivery flow and its email live.
-       3. Here: set live: true and deploy.
-     Before launch, /shop/?nnbundle=preview shows the layout with
-     placeholder buttons that can't check out. -->
+     Shopify's Buy Button channel doesn't accept bundle products, so these
+     buttons are links straight to checkout (a cart permalink). That needs the
+     bundle Active and published to the Online Store channel. To take the
+     bundle off this page, set live: false; /shop/?nnbundle=preview then shows
+     the layout with placeholder buttons that can't check out. -->
 <script>
 (function (w, d) {
   "use strict";
 
   var BUNDLE = w.NN_BUNDLE = {
-    live: false,
+    live: true,
     id: "newborn-bundle",
     shopifyProductId: "11229235019969",
+    checkoutUrl: "https://nonnanest.myshopify.com/cart/51597986037953:1",
     name: "Newborn Bundle",
     listPriceCents: 33900,
     currency: "USD"
@@ -1592,6 +1593,31 @@ function closeMobileNav() {
   var BUTTON_TEXT = "Order the Newborn Bundle · $339";
 
   function byId(id) { return d.getElementById(id); }
+
+  // Same analytics as the monitor's Buy Button: a checkout-start event, the
+  // attribution order attributes and GA4's _gl linker. If any of it fails,
+  // the customer still goes to checkout.
+  function startCheckout(e) {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) { return; }
+    e.preventDefault();
+    try { if (w.nnCheckoutStarted) { w.nnCheckoutStarted(null, BUNDLE); } } catch (err) { /* go on */ }
+
+    var gone = false;
+    function go(attributes) {
+      if (gone) { return; }
+      gone = true;
+      var query = (attributes || []).map(function (a) {
+        return "attributes[" + encodeURIComponent(a.key) + "]=" + encodeURIComponent(a.value);
+      }).join("&");
+      var url = BUNDLE.checkoutUrl + (query ? "?" + query : "");
+      try { if (w.nnAnalytics && w.nnAnalytics.linkerUrl) { url = w.nnAnalytics.linkerUrl(url) || url; } } catch (err) { /* keep url */ }
+      w.location.assign(url);
+    }
+    w.setTimeout(go, 1500);
+    try {
+      w.nnAnalytics.checkoutAttributes().then(go, function () { go(); });
+    } catch (err) { go(); }
+  }
 
   function init() {
     var options = byId("buyOptions");
@@ -1632,7 +1658,16 @@ function closeMobileNav() {
       show("bundle");
     }
 
-    if (!BUNDLE.live) {
+    if (BUNDLE.live) {
+      PAIRS.forEach(function (p) {
+        var a = d.createElement("a");
+        a.className = "bundle-order-btn";
+        a.href = BUNDLE.checkoutUrl;
+        a.textContent = BUTTON_TEXT;
+        a.addEventListener("click", startCheckout);
+        byId(p[1]).appendChild(a);
+      });
+    } else {
       PAIRS.forEach(function (p) {
         byId(p[1]).innerHTML =
           '<button type="button" class="bundle-placeholder-btn" disabled>' + BUTTON_TEXT + "</button>" +
@@ -1646,42 +1681,6 @@ function closeMobileNav() {
   } else {
     init();
   }
-
-  // Called from ShopifyBuyInit once the Buy Button UI is ready.
-  w.nnBundleMount = function (ui) {
-    if (!BUNDLE.live) { return; }
-    PAIRS.forEach(function (p) {
-      ui.createComponent("product", {
-        id: BUNDLE.shopifyProductId,
-        node: byId(p[1]),
-        moneyFormat: "%24%7B%7Bamount%7D%7D",
-        options: {
-          product: {
-            styles: {
-              product: { "@media (min-width: 601px)": { "max-width": "100%", "margin-left": "0px", "margin-bottom": "0px" } },
-              button: {
-                "font-family": "Outfit, sans-serif", "font-size": "16px", "font-weight": "500",
-                "padding-top": "16px", "padding-bottom": "16px", "color": "#FAF8F5",
-                ":hover": { "color": "#FAF8F5", "background-color": "#559092" },
-                "background-color": "#3D6B6D", "border-radius": "12px",
-                ":focus": { "background-color": "#559092" }
-              }
-            },
-            buttonDestination: "checkout",
-            events: {
-              openCheckout: function (component) {
-                if (w.nnCheckoutStarted) { w.nnCheckoutStarted(component, BUNDLE); }
-              }
-            },
-            contents: { img: false, title: false, price: false },
-            text: { button: BUTTON_TEXT }
-          },
-          // Same-tab checkout, as on the monitor's buttons.
-          cart: { popup: false }
-        }
-      });
-    });
-  };
 })(window, document);
 </script>
 
@@ -1885,9 +1884,6 @@ function closeMobileNav() {
           }
         }
       });
-
-      // Newborn Bundle buttons (only once NN_BUNDLE.live is true).
-      if (window.nnBundleMount) { window.nnBundleMount(ui); }
 
     });
   }
