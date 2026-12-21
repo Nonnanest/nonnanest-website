@@ -245,8 +245,10 @@ button.gallery-thumb { font: inherit; position: relative; }
    Hidden until launch (NN_BUNDLE.live). Preview with /shop/?nnbundle=preview */
 .buy-options { display: grid; gap: 10px; margin: 0 0 20px; border: 0; padding: 0; min-width: 0; }
 .buy-options[hidden], .bundle-panel[hidden] { display: none; }
-/* The Buy Button SDK styles its frames display:block, which beats [hidden]. */
-.shopify-buy-container > [hidden] { display: none !important; }
+/* Collapse the unchosen button rather than display:none. The Buy Button SDK
+   sizes its iframe to its contents, so one that loads undisplayed measures 0
+   and stays invisible when it is chosen later. */
+.shopify-buy-container > [hidden] { display: block !important; height: 0 !important; margin: 0 !important; overflow: hidden !important; visibility: hidden !important; }
 .buy-options legend { font-size: 13px; font-weight: 500; color: var(--earth); margin-bottom: 8px; padding: 0; }
 .buy-option { display: flex; gap: 14px; align-items: flex-start; padding: 14px 16px; border: 1.5px solid var(--linen); border-radius: 14px; background: #FFFFFF; cursor: pointer; transition: border-color 0.2s, background 0.2s; }
 .buy-option:hover { border-color: var(--soft-sage); }
@@ -1671,7 +1673,9 @@ function closeMobileNav() {
             },
             contents: { img: false, title: false, price: false },
             text: { button: BUTTON_TEXT }
-          }
+          },
+          // Same-tab checkout, as on the monitor's buttons.
+          cart: { popup: false }
         }
       });
     });
